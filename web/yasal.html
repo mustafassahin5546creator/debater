@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasal metinler — Debater</title>
+<meta name="description" content="Debater KVKK Aydınlatma Metni, Kullanım Şartları, Gizlilik Politikası, Sorumluluk Reddi ve Yasal Uyarı.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/avatar.png" alt=""><span class="wordmark">Debater</span></a>
+    <nav><a href="/#indir">İndir</a><a href="/#sss">SSS</a></nav>
+    <a class="btn light sm" href="/#indir">İndir</a>
+  </div>
+</header>
+<main class="legal">
+  <h1 style="font-size:36px">Yasal metinler</h1>
+  <p class="muted" id="meta"></p>
+  <p>Bu metinler Debater uygulamasının ilk açılışında da gösterilir ve kullanmadan önce ayrı ayrı onaylanır. <b>Sorumluluk tamamen kullanıcıya aittir; Debater'ı yasa dışı amaçlarla kullanmayınız.</b></p>
+  <nav id="toc"></nav>
+  <div id="docs"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="wordmark" style="font-size:13px">Debater</span></a>
+    <a href="https://github.com/mustafassahin5546creator/debater">GitHub</a>
+    <span>© 2026 QAI</span>
+  </div>
+</footer>
+<script type="module">
+  import { DOCUMENTS, VERSION, UPDATED } from '/js/legal.js';
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  document.getElementById('meta').textContent = `Son güncelleme: ${UPDATED} · Sürüm ${VERSION}`;
+  document.getElementById('toc').innerHTML = DOCUMENTS.map((d) => `<a href="#${d.id}">${esc(d.title)}</a>`).join('');
+  document.getElementById('docs').innerHTML = DOCUMENTS.map((d) =>
+    `<article id="${d.id}"><h2>${esc(d.title)}</h2><p class="muted">${esc(d.summary)}</p>` +
+    d.sections.map(([h, b]) => `<h3>${esc(h)}</h3><p>${esc(b)}</p>`).join('') + '</article>').join('');
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
