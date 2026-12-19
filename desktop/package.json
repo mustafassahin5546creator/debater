@@ -1,0 +1,72 @@
+{
+  "name": "debater",
+  "productName": "Debater",
+  "version": "1.0.0",
+  "description": "Debater: tartışmalarında yanında olan yapay zekâ (Windows)",
+  "main": "src/main.js",
+  "author": "QAI <mustafassahin5546@gmail.com>",
+  "homepage": "https://debater-by-qai.vercel.app",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare-res": "node scripts/prepare.mjs",
+    "start": "node ../scripts/sync-www.mjs && electron .",
+    "test": "node --test test/",
+    "dist": "node ../scripts/sync-www.mjs && node scripts/prepare.mjs && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "vosk-browser": "0.0.8",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ai.qai.debater",
+    "productName": "Debater",
+    "executableName": "Debater",
+    "copyright": "© 2026 QAI",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "www/**/*",
+      "package.json",
+      "node_modules/vosk-browser/dist/vosk.js",
+      "node_modules/ws/**/*",
+      "!**/*.map",
+      "!node_modules/**/{test,tests,docs,example,examples}/**"
+    ],
+    "asarUnpack": [
+      "src/winhelper.ps1"
+    ],
+    "extraResources": [
+      { "from": "resources/vosk-en.tar.gz", "to": "vosk-en.tar.gz" },
+      { "from": "resources/vosk-tr.tar.gz", "to": "vosk-tr.tar.gz" },
+      { "from": "vendor/llama", "to": "llama" }
+    ],
+    "electronLanguages": ["tr", "en-US"],
+    "compression": "maximum",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Debater",
+      "artifactName": "Debater-Setup-Windows-x64.exe",
+      "installerLanguages": ["tr_TR"],
+      "language": "1055",
+      "uninstallDisplayName": "Debater",
+      "deleteAppDataOnUninstall": false,
+      "license": "build/license.txt"
+    }
+  }
+}

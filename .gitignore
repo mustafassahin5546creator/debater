@@ -1,0 +1,28 @@
+node_modules/
+*.log
+
+# Windows
+desktop/dist/
+desktop/.cache/
+desktop/www/
+desktop/vendor/
+desktop/resources/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/.cache/
+android/local.properties
+android/keystore.properties
+android/keystore/
+android/app/src/main/assets/www/
+android/app/src/main/assets/model-en/
+android/app/src/main/assets/model-tr/
+android/app/src/main/jniLibs/
+
+# Site ve kurulum dosyaları
+web/.vercel/
+web/.env*
+Kurulum/

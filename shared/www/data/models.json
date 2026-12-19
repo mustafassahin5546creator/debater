@@ -1,0 +1,1794 @@
+{
+ "generated": "2026-12-19",
+ "models": [
+  {
+   "id": "gemma4-e2b",
+   "name": "Gemma 4 E2B",
+   "maker": "Google",
+   "repo": "ggml-org/gemma-4-E2B-it-GGUF",
+   "page": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+   "quant": "Q4_0",
+   "files": [
+    {
+     "name": "gemma-4-E2B-it-Q4_0.gguf",
+     "size": 2841481184,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-gemma-4-E2B-it-BF16.gguf",
+     "size": 986833696,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/mmproj-gemma-4-E2B-it-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Önerilen"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Google'ın telefonlar için tasarladığı model. Türkçesi çok doğal, tartışma ve özetlemede dengeli. Telefonda ilk tercih."
+  },
+  {
+   "id": "gemma4-e4b",
+   "name": "Gemma 4 E4B",
+   "maker": "Google",
+   "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+   "page": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+   "quant": "Q4_0",
+   "files": [
+    {
+     "name": "gemma-4-E4B-it-Q4_0.gguf",
+     "size": 4590807392,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-gemma-4-E4B-it-BF16.gguf",
+     "size": 991552288,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/mmproj-gemma-4-E4B-it-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Güçlü"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "E2B'nin büyük kardeşi: daha iyi mantık ve daha ikna edici cevaplar. Telefonda 8 GB+ RAM ister."
+  },
+  {
+   "id": "qwen35-08b",
+   "name": "Qwen3.5 0.8B",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+     "size": 532517120,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 207346528,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "En hafif"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Çok küçük ve hızlı. Eski telefonlarda bile çalışır; karmaşık tartışmalarda zorlanır."
+  },
+  {
+   "id": "qwen35-2b",
+   "name": "Qwen3.5 2B",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3.5-2B-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-2B-Q4_K_M.gguf",
+     "size": 1280835840,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 671372992,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Hızlı"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Hız ve zekâ dengesi iyi küçük model. Orta seviye telefonlar için ideal."
+  },
+  {
+   "id": "qwen35-4b",
+   "name": "Qwen3.5 4B",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3.5-4B-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-4B-Q4_K_M.gguf",
+     "size": 2740937888,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 675569344,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Önerilen"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Küçük modellerin en akıllılarından: mantık hatalarını iyi yakalar. Bilgisayarda ve güçlü telefonlarda rahat."
+  },
+  {
+   "id": "qwen3-4b-2507",
+   "name": "Qwen3 4B Instruct 2507",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "size": 2497281120,
+     "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Düşünme modu olmayan, doğrudan cevap veren hızlı sürüm."
+  },
+  {
+   "id": "lfm25-350m",
+   "name": "LFM2.5 350M",
+   "maker": "Liquid AI",
+   "repo": "LiquidAI/LFM2.5-350M-GGUF",
+   "page": "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "LFM2.5-350M-Q4_K_M.gguf",
+     "size": 229312224,
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "En hafif"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "LFM Open License",
+   "about": "Neredeyse her cihazda çalışan minik model. Basit özet ve kısa cevaplar için."
+  },
+  {
+   "id": "lfm25-12b",
+   "name": "LFM2.5 1.2B Instruct",
+   "maker": "Liquid AI",
+   "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+   "page": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+     "size": 730895168,
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Hızlı"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "LFM Open License",
+   "about": "Telefon işlemcileri için optimize edilmiş, çok hızlı cevap üretir."
+  },
+  {
+   "id": "lfm25-26b",
+   "name": "LFM2.5 2.6B",
+   "maker": "Liquid AI",
+   "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+   "page": "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "LFM2.5-2.6B-Q4_K_M.gguf",
+     "size": 1674455040,
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "LFM Open License",
+   "about": "Liquid ailesinin daha yetenekli üyesi; hızını koruyarak daha tutarlı cevaplar verir."
+  },
+  {
+   "id": "lfm25-vl-450m",
+   "name": "LFM2.5-VL 450M (görme)",
+   "maker": "Liquid AI",
+   "repo": "LiquidAI/LFM2.5-VL-450M-GGUF",
+   "page": "https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "LFM2.5-VL-450M-Q4_K_M.gguf",
+     "size": 229313568,
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/main/LFM2.5-VL-450M-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-LFM2.5-VL-450m-BF16.gguf",
+     "size": 190305664,
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/main/mmproj-LFM2.5-VL-450m-BF16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Görme"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 1,
+   "license": "LFM Open License",
+   "about": "Ekran görüntüsüne bakabilen en küçük model. Çok hızlı ama yüzeysel."
+  },
+  {
+   "id": "gemma3-270m",
+   "name": "Gemma 3 270M",
+   "maker": "Google",
+   "repo": "unsloth/gemma-3-270m-it-GGUF",
+   "page": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "gemma-3-270m-it-Q4_K_M.gguf",
+     "size": 253115424,
+     "url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "En hafif"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Gemma",
+   "about": "Deneme amaçlı minik model; çok düşük donanımlarda bile açılır."
+  },
+  {
+   "id": "gemma3-1b",
+   "name": "Gemma 3 1B",
+   "maker": "Google",
+   "repo": "ggml-org/gemma-3-1b-it-GGUF",
+   "page": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "gemma-3-1b-it-Q4_K_M.gguf",
+     "size": 806058240,
+     "url": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Gemma",
+   "about": "Önceki nesil küçük Gemma; 3-4 GB RAM'li telefonlarda iyi seçenek."
+  },
+  {
+   "id": "llama32-1b",
+   "name": "Llama 3.2 1B",
+   "maker": "Meta",
+   "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF",
+   "page": "https://huggingface.co/unsloth/Llama-3.2-1B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+     "size": 807694368,
+     "url": "https://huggingface.co/unsloth/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Llama 3.2",
+   "about": "Meta'nın hafif modeli. Hızlı, ama Türkçesi sınırlı."
+  },
+  {
+   "id": "llama32-3b",
+   "name": "Llama 3.2 3B",
+   "maker": "Meta",
+   "repo": "unsloth/Llama-3.2-3B-Instruct-GGUF",
+   "page": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+     "size": 2019377600,
+     "url": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Llama 3.2",
+   "about": "Dengeli 3B model; İngilizce tartışmalarda başarılı."
+  },
+  {
+   "id": "ministral3-3b",
+   "name": "Ministral 3 3B",
+   "maker": "Mistral AI",
+   "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+   "page": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+     "size": 2147023008,
+     "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "Ministral-3-3B-Instruct-2512-BF16-mmproj.gguf",
+     "size": 841501856,
+     "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/main/Ministral-3-3B-Instruct-2512-BF16-mmproj.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Mistral'ın cihaz içi modeli. Avrupa dillerinde güçlü, kısa ve net yazar."
+  },
+  {
+   "id": "phi4-mini",
+   "name": "Phi-4 mini",
+   "maker": "Microsoft",
+   "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+   "page": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Phi-4-mini-instruct-Q4_K_M.gguf",
+     "size": 2491874272,
+     "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "MIT",
+   "about": "Mantık ve akıl yürütmede boyutuna göre çok güçlü."
+  },
+  {
+   "id": "smollm3-3b",
+   "name": "SmolLM3 3B",
+   "maker": "Hugging Face",
+   "repo": "ggml-org/SmolLM3-3B-GGUF",
+   "page": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "SmolLM3-Q4_K_M.gguf",
+     "size": 1915305312,
+     "url": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Tamamen açık eğitilmiş küçük model; İngilizce içerikte iyi."
+  },
+  {
+   "id": "granite42-3b",
+   "name": "Granite 4.2 3B",
+   "maker": "IBM",
+   "repo": "ibm-granite/granite-4.2-3b-GGUF",
+   "page": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "granite-4.2-3b-Q4_K_M.gguf",
+     "size": 2244011552,
+     "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/main/granite-4.2-3b-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Kurumsal odaklı, dikkatli ve kaynak göstermeye yatkın model."
+  },
+  {
+   "id": "qwen3vl-2b",
+   "name": "Qwen3-VL 2B (görme)",
+   "maker": "Alibaba",
+   "repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+   "page": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+     "size": 1107409952,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/main/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "size": 819394848,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Görme"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Ekran görüntüsünü okuyabilen küçük görme modeli."
+  },
+  {
+   "id": "u-gemma4-e2b",
+   "name": "Gemma 4 E2B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_P",
+   "files": [
+    {
+     "name": "Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+     "size": 3450277824,
+     "url": "https://huggingface.co/HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive/resolve/main/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+     "size": 985570240,
+     "url": "https://huggingface.co/HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive/resolve/main/mmproj-Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Gemma",
+   "about": "Gemma 4 E2B'nin ret davranışı kaldırılmış sürümü. Sert tartışmalarda kaçamak cevap vermez."
+  },
+  {
+   "id": "u-gemma4-e2b-huihui",
+   "name": "Gemma 4 E2B Abliterated",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Huihui-gemma-4-E2B-it-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Huihui-gemma-4-E2B-it-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-gemma-4-E2B-it-abliterated.Q4_K_M.gguf",
+     "size": 3427874272,
+     "url": "https://huggingface.co/mradermacher/Huihui-gemma-4-E2B-it-abliterated-GGUF/resolve/main/Huihui-gemma-4-E2B-it-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "\"Abliteration\" yöntemiyle filtreleri kaldırılmış Gemma 4 E2B."
+  },
+  {
+   "id": "u-qwen35-08b",
+   "name": "Qwen3.5 0.8B Abliterated",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Huihui-Qwen3.5-0.8B-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-0.8B-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-Qwen3.5-0.8B-abliterated.Q4_K_M.gguf",
+     "size": 527503840,
+     "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-0.8B-abliterated-GGUF/resolve/main/Huihui-Qwen3.5-0.8B-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "En hafif"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Düşük donanımlı telefonlar için en küçük sansürsüz model."
+  },
+  {
+   "id": "u-qwen35-2b",
+   "name": "Qwen3.5 2B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "size": 1270808032,
+     "url": "https://huggingface.co/HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Qwen3.5 2B'nin filtresiz sürümü; hızlı ve doğrudan."
+  },
+  {
+   "id": "u-qwen35-2b-huihui",
+   "name": "Qwen3.5 2B Abliterated",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-Qwen3.5-2B-abliterated.Q4_K_M.gguf",
+     "size": 1270809024,
+     "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF/resolve/main/Huihui-Qwen3.5-2B-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Qwen3.5 2B'nin \"abliterated\" (ret yönü silinmiş) sürümü."
+  },
+  {
+   "id": "u-qwen35-4b",
+   "name": "Qwen3.5 4B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "size": 2707513696,
+     "url": "https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "Önerilen"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Telefon ve bilgisayar için en dengeli sansürsüz model."
+  },
+  {
+   "id": "u-qwen35-4b-huihui",
+   "name": "Qwen3.5 4B Abliterated",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+     "size": 2707514688,
+     "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF/resolve/main/Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Qwen3.5 4B'nin abliterated sürümü."
+  },
+  {
+   "id": "u-dolphin3-3b",
+   "name": "Dolphin 3.0 Llama 3.2 3B",
+   "maker": "Cognitive Computations",
+   "repo": "bartowski/Dolphin3.0-Llama3.2-3B-GGUF",
+   "page": "https://huggingface.co/bartowski/Dolphin3.0-Llama3.2-3B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf",
+     "size": 2019382400,
+     "url": "https://huggingface.co/bartowski/Dolphin3.0-Llama3.2-3B-GGUF/resolve/main/Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Llama 3.2",
+   "about": "Klasik sansürsüz Dolphin serisinin küçük sürümü."
+  },
+  {
+   "id": "u-llama32-3b",
+   "name": "Llama 3.2 3B Uncensored",
+   "maker": "chuanli11",
+   "repo": "bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF",
+   "page": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Llama-3.2-3B-Instruct-uncensored-Q4_K_M.gguf",
+     "size": 2241003904,
+     "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF/resolve/main/Llama-3.2-3B-Instruct-uncensored-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Llama 3.2",
+   "about": "Llama 3.2 3B'nin filtresiz ince ayarı."
+  },
+  {
+   "id": "u-qwen3vl-4b",
+   "name": "Qwen3-VL 4B Abliterated (görme)",
+   "maker": "huihui-ai",
+   "repo": "noctrex/Huihui-Qwen3-VL-4B-Instruct-abliterated-GGUF",
+   "page": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-4B-Instruct-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-Qwen3-VL-4B-Instruct-abliterated-Q4_K_M.gguf",
+     "size": 2497282240,
+     "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-4B-Instruct-abliterated-GGUF/resolve/main/Huihui-Qwen3-VL-4B-Instruct-abliterated-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 839326304,
+     "url": "https://huggingface.co/noctrex/Huihui-Qwen3-VL-4B-Instruct-abliterated-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "mobile",
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "Görme"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Ekran görüntüsüne bakabilen sansürsüz görme modeli."
+  },
+  {
+   "id": "gemma4-e2b-q8",
+   "name": "Gemma 4 E2B (Q8 yüksek kalite)",
+   "maker": "Google",
+   "repo": "ggml-org/gemma-4-E2B-it-GGUF",
+   "page": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+   "quant": "Q8_0",
+   "files": [
+    {
+     "name": "gemma-4-E2B-it-Q8_0.gguf",
+     "size": 4967491520,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q8_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-gemma-4-E2B-it-BF16.gguf",
+     "size": 986833696,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/mmproj-gemma-4-E2B-it-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "E2B'nin neredeyse kayıpsız 8-bit sürümü: daha isabetli, biraz daha yavaş."
+  },
+  {
+   "id": "gemma4-e4b-q8",
+   "name": "Gemma 4 E4B (Q8 yüksek kalite)",
+   "maker": "Google",
+   "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+   "page": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+   "quant": "Q8_0",
+   "files": [
+    {
+     "name": "gemma-4-E4B-it-Q8_0.gguf",
+     "size": 8031237344,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q8_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-gemma-4-E4B-it-BF16.gguf",
+     "size": 991552288,
+     "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/mmproj-gemma-4-E4B-it-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "E4B'nin 8-bit sürümü; 16 GB RAM'li bilgisayarlar için."
+  },
+  {
+   "id": "qwen35-4b-q8",
+   "name": "Qwen3.5 4B (Q8 yüksek kalite)",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3.5-4B-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+   "quant": "Q8_0",
+   "files": [
+    {
+     "name": "Qwen3.5-4B-Q8_0.gguf",
+     "size": 4482403488,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 675569344,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Qwen3.5 4B'nin 8-bit sürümü."
+  },
+  {
+   "id": "qwen35-9b",
+   "name": "Qwen3.5 9B",
+   "maker": "Alibaba",
+   "repo": "unsloth/Qwen3.5-9B-GGUF",
+   "page": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-9B-Q4_K_M.gguf",
+     "size": 5680522464,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-BF16.gguf",
+     "size": 921705024,
+     "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/mmproj-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Önerilen"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Bilgisayarda en iyi zekâ/hız dengesi. Mantık hatalarını ve çelişkileri çok iyi yakalar."
+  },
+  {
+   "id": "gemma4-12b",
+   "name": "Gemma 4 12B (QAT)",
+   "maker": "Google",
+   "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+   "page": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+   "quant": "Q4_0",
+   "files": [
+    {
+     "name": "gemma-4-12b-it-qat-q4_0.gguf",
+     "size": 6975879296,
+     "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+     "size": 175115616,
+     "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "En akıllı",
+    "Önerilen"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Google'ın resmî 4-bit (kuantizasyona duyarlı eğitilmiş) 12B modeli. Türkçe ikna gücü en yüksek seçenek."
+  },
+  {
+   "id": "qwen3vl-4b",
+   "name": "Qwen3-VL 4B (görme)",
+   "maker": "Alibaba",
+   "repo": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+   "page": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+     "size": 2497281664,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+     "size": 836180256,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Görme"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Ekran görüntüsündeki sohbet balonlarını ve kullanıcı adlarını görerek okur."
+  },
+  {
+   "id": "qwen3vl-8b",
+   "name": "Qwen3-VL 8B (görme)",
+   "maker": "Alibaba",
+   "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+   "page": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+     "size": 5027784800,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+     "size": 1159029824,
+     "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Görme"
+   ],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Güçlü görme modeli: karışık ekranlarda kimin ne dediğini daha iyi ayırır."
+  },
+  {
+   "id": "ministral3-8b",
+   "name": "Ministral 3 8B",
+   "maker": "Mistral AI",
+   "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "page": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+     "size": 5198911904,
+     "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/resolve/main/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+     "size": 858283168,
+     "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/resolve/main/Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Mistral'ın 8B modeli; net, toparlayıcı ve ikna edici yazar."
+  },
+  {
+   "id": "llama31-8b",
+   "name": "Llama 3.1 8B",
+   "maker": "Meta",
+   "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "page": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+     "size": 4920739232,
+     "url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Llama 3.1",
+   "about": "Yaygın ve sağlam 8B model."
+  },
+  {
+   "id": "granite42-8b",
+   "name": "Granite 4.2 8B",
+   "maker": "IBM",
+   "repo": "ibm-granite/granite-4.2-8b-GGUF",
+   "page": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "granite-4.2-8b-Q4_K_M.gguf",
+     "size": 5347917952,
+     "url": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/main/granite-4.2-8b-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Apache 2.0",
+   "about": "Dikkatli, iddialarını temkinli kuran 8B model."
+  },
+  {
+   "id": "ornith15-9b",
+   "name": "Ornith 1.5 9B",
+   "maker": "Ornith AI",
+   "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+   "page": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Ornith-1.5-9B-Q4_K_M.gguf",
+     "size": 5780090816,
+     "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Ornith-1.5-9B-BF16.gguf",
+     "size": 921704672,
+     "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/main/mmproj-Ornith-1.5-9B-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "MIT",
+   "about": "Qwen3.5 tabanlı, pekiştirmeli öğrenmeyle güçlendirilmiş 9B model; akıl yürütmede çok iyi."
+  },
+  {
+   "id": "nemotron35-e4b",
+   "name": "Nemotron 3.5 Bolt E4B",
+   "maker": "NVIDIA",
+   "repo": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+   "page": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+   "quant": "UD-Q4_K_XL",
+   "files": [
+    {
+     "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf",
+     "size": 5060482240,
+     "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Q8_0.gguf",
+     "size": 559875776,
+     "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF/resolve/main/mmproj-Q8_0.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "NVIDIA Open Model",
+   "about": "NVIDIA'nın hızlı, verimli modeli."
+  },
+  {
+   "id": "turkish-gemma-9b",
+   "name": "Turkish Gemma 9B T1",
+   "maker": "YTÜ COSMOS",
+   "repo": "ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF",
+   "page": "https://huggingface.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Turkish-Gemma-9b-T1.Q4_K_M.gguf",
+     "size": 5761057792,
+     "url": "https://huggingface.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF/resolve/main/Turkish-Gemma-9b-T1.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Türkçe"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Gemma",
+   "about": "Yıldız Teknik Üniversitesi'nin Türkçe için eğittiği model. Türkçe tartışmalarda çok doğal."
+  },
+  {
+   "id": "turkish-llama-8b",
+   "name": "Turkish Llama 8B Instruct",
+   "maker": "YTÜ COSMOS",
+   "repo": "ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF",
+   "page": "https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Turkish-Llama-8b-Instruct-v0.1.Q4_K_M.gguf",
+     "size": 4920733952,
+     "url": "https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF/resolve/main/Turkish-Llama-8b-Instruct-v0.1.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Türkçe"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Llama 3",
+   "about": "Türkçe verilerle eğitilmiş Llama 3 8B."
+  },
+  {
+   "id": "mistral-nemo-12b",
+   "name": "Mistral Nemo 12B",
+   "maker": "Mistral AI × NVIDIA",
+   "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+   "page": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+     "size": 7477208192,
+     "url": "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/resolve/main/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "12B, çok dilli ve akıcı; 16 GB RAM önerilir."
+  },
+  {
+   "id": "hermes3-8b",
+   "name": "Hermes 3 Llama 3.1 8B",
+   "maker": "Nous Research",
+   "repo": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+   "page": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+     "size": 4920733824,
+     "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF/resolve/main/Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Llama 3",
+   "about": "Talimatlara sadık, az filtreli ve yaratıcı model."
+  },
+  {
+   "id": "aya-expanse-8b",
+   "name": "Aya Expanse 8B",
+   "maker": "Cohere",
+   "repo": "bartowski/aya-expanse-8b-GGUF",
+   "page": "https://huggingface.co/bartowski/aya-expanse-8b-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "aya-expanse-8b-Q4_K_M.gguf",
+     "size": 5056982720,
+     "url": "https://huggingface.co/bartowski/aya-expanse-8b-GGUF/resolve/main/aya-expanse-8b-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Türkçe"
+   ],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "CC BY-NC 4.0",
+   "about": "23 dil için eğitilmiş, Türkçesi güçlü çok dilli model (yalnızca ticari olmayan kullanım)."
+  },
+  {
+   "id": "qwen3-8b",
+   "name": "Qwen3 8B",
+   "maker": "Alibaba",
+   "repo": "Qwen/Qwen3-8B-GGUF",
+   "page": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3-8B-Q4_K_M.gguf",
+     "size": 5027783488,
+     "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [],
+   "uncensored": false,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Önceki nesil Qwen 8B; hâlâ çok yetenekli."
+  },
+  {
+   "id": "u-gemma4-12b",
+   "name": "Gemma 4 12B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced",
+   "page": "https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+     "size": 7381381760,
+     "url": "https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/resolve/main/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf",
+     "size": 175115264,
+     "url": "https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/resolve/main/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "En akıllı"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Gemma",
+   "about": "Gemma 4 12B QAT'ın dengeli sansürsüz sürümü: zekâsını koruyup ret davranışını kaldırır."
+  },
+  {
+   "id": "u-gemma4-12b-abl",
+   "name": "Gemma 4 12B Abliterated",
+   "maker": "mradermacher",
+   "repo": "mradermacher/gemma-4-12B-it-abliterated-uncensored-GGUF",
+   "page": "https://huggingface.co/mradermacher/gemma-4-12B-it-abliterated-uncensored-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "gemma-4-12B-it-abliterated-uncensored.Q4_K_M.gguf",
+     "size": 7381382848,
+     "url": "https://huggingface.co/mradermacher/gemma-4-12B-it-abliterated-uncensored-GGUF/resolve/main/gemma-4-12B-it-abliterated-uncensored.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Gemma",
+   "about": "Gemma 4 12B'nin abliterated sürümü."
+  },
+  {
+   "id": "u-gemma4-e4b",
+   "name": "Gemma 4 E4B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "size": 5335285728,
+     "url": "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/resolve/main/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "mmproj-Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+     "size": 990288832,
+     "url": "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/resolve/main/mmproj-Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+     "kind": "mmproj",
+     "optional": true
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Gemma",
+   "about": "Gemma 4 E4B'nin agresif sansürsüz sürümü."
+  },
+  {
+   "id": "u-gemma4-e4b-heretic",
+   "name": "Gemma 4 E4B Heretic",
+   "maker": "llmfan46",
+   "repo": "llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+   "page": "https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+     "size": 5335289696,
+     "url": "https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Heretic aracıyla otomatik olarak filtreleri kaldırılmış Gemma 4 E4B."
+  },
+  {
+   "id": "u-qwen35-9b",
+   "name": "Qwen3.5 9B Uncensored",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "size": 5627044224,
+     "url": "https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "Önerilen"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Bilgisayar için en dengeli sansürsüz model."
+  },
+  {
+   "id": "u-qwen35-9b-huihui",
+   "name": "Qwen3.5 9B Abliterated",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+     "size": 5627045248,
+     "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/main/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 3,
+   "license": "Apache 2.0",
+   "about": "Qwen3.5 9B'nin abliterated sürümü."
+  },
+  {
+   "id": "u-ornith15-9b",
+   "name": "Ornith 1.5 9B Uncensored",
+   "maker": "mradermacher",
+   "repo": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+   "page": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+     "size": 5629109408,
+     "url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/resolve/main/Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Ornith 1.5 9B'nin sansürsüz sürümü."
+  },
+  {
+   "id": "u-dolphin3-8b",
+   "name": "Dolphin 3.0 Llama 3.1 8B",
+   "maker": "Cognitive Computations",
+   "repo": "bartowski/Dolphin3.0-Llama3.1-8B-GGUF",
+   "page": "https://huggingface.co/bartowski/Dolphin3.0-Llama3.1-8B-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+     "size": 4920749472,
+     "url": "https://huggingface.co/bartowski/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 1,
+   "license": "Llama 3.1",
+   "about": "Sansürsüz modellerin klasiği Dolphin'in 8B sürümü."
+  },
+  {
+   "id": "u-llama31-8b",
+   "name": "Llama 3.1 8B Abliterated",
+   "maker": "mlabonne",
+   "repo": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+   "page": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf",
+     "size": 4920734784,
+     "url": "https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz"
+   ],
+   "uncensored": true,
+   "vision": false,
+   "visionRequired": false,
+   "tr": 2,
+   "license": "Llama 3.1",
+   "about": "Abliteration yöntemini yaygınlaştıran Maxime Labonne'un Llama 3.1 8B sürümü."
+  },
+  {
+   "id": "u-qwen3vl-8b",
+   "name": "Qwen3-VL 8B Abliterated (görme)",
+   "maker": "huihui-ai",
+   "repo": "mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+   "page": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3-VL-8B-Instruct-abliterated.Q4_K_M.gguf",
+     "size": 5027785792,
+     "url": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF/resolve/main/Qwen3-VL-8B-Instruct-abliterated.Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "Qwen3-VL-8B-Instruct-abliterated.mmproj-f16.gguf",
+     "size": 1159030336,
+     "url": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF/resolve/main/Qwen3-VL-8B-Instruct-abliterated.mmproj-f16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "Görme"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Ekran görüntüsünü okuyabilen sansürsüz 8B görme modeli."
+  },
+  {
+   "id": "u-qwen3vl-8b-hauhau",
+   "name": "Qwen3-VL 8B Uncensored (görme)",
+   "maker": "HauhauCS",
+   "repo": "HauhauCS/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive",
+   "page": "https://huggingface.co/HauhauCS/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive",
+   "quant": "Q4_K_M",
+   "files": [
+    {
+     "name": "Qwen3VL-8B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "size": 5027784800,
+     "url": "https://huggingface.co/HauhauCS/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+     "kind": "model"
+    },
+    {
+     "name": "Qwen3VL-8B-Uncensored-HauhauCS-Aggressive-mmproj-f16.gguf",
+     "size": 1162568832,
+     "url": "https://huggingface.co/HauhauCS/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3VL-8B-Uncensored-HauhauCS-Aggressive-mmproj-f16.gguf",
+     "kind": "mmproj",
+     "optional": false
+    }
+   ],
+   "platforms": [
+    "pc"
+   ],
+   "tags": [
+    "Sansürsüz",
+    "Görme"
+   ],
+   "uncensored": true,
+   "vision": true,
+   "visionRequired": true,
+   "tr": 2,
+   "license": "Apache 2.0",
+   "about": "Qwen3-VL 8B'nin agresif sansürsüz sürümü."
+  }
+ ]
+}

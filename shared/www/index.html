@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' debater: data: blob:; script-src 'self' debater:; style-src 'self' 'unsafe-inline'; img-src 'self' debater: data: blob:; font-src 'self' debater: data:; connect-src 'self' debater: data: blob:; media-src 'self' debater: blob: data:">
+<title>Debater</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <img src="img/avatar.png" alt="">
+      <div><div class="wordmark">Debater</div><small>BY QAI</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="foot" id="ver">Debater</div>
+  </aside>
+  <main class="main scroll-thin" id="main"></main>
+  <div class="tabbar" id="tabbar"></div>
+</div>
+<div id="onb" class="onb" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div class="toast-host" id="toasts"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

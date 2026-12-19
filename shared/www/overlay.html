@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' debater: blob: data:; script-src 'self' debater: blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' debater: blob: data:; img-src 'self' debater: data: blob:; media-src 'self' debater: blob: data: mediastream:; style-src 'self' 'unsafe-inline'; font-src 'self' debater: data:">
+<title>Debater</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/overlay.css">
+</head>
+<body class="overlay">
+<div id="mini" class="mini" hidden title="Debater takipte — açmak için tıkla">
+  <img src="img/avatar.png" alt="">
+  <span>Takipte</span>
+  <i class="dot"></i>
+</div>
+
+<section id="panel" class="panel" aria-label="Debater asistan paneli">
+  <header class="head" id="drag">
+    <div class="avatar" id="avatar"><img src="img/avatar.png" alt="Debater"></div>
+    <div class="who">
+      <b class="wordmark">Debater</b>
+      <span id="status" class="status">Hazır</span>
+    </div>
+    <span id="app" class="badge app" hidden></span>
+    <button id="watch" class="iconbtn" title="Takip modu: yeni mesajları fark et" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button id="settings" class="iconbtn" title="Debater ayarları">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    <button id="close" class="iconbtn" title="Kapat (Esc)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </header>
+
+  <div id="log" class="log scroll-thin" aria-live="polite">
+    <div class="hint" id="hint">
+      <p><b>Ne yapabilirim?</b> Tartıştığın ekranı okurum, kimin haklı olduğunu söylerim, senin yerine cevap yazıp panoya kopyalarım ve kanıt linkleri bulurum.</p>
+      <p class="muted small">“Ben mi haklıyım?”, “Benim yerime yaz”, “Kanıt göster”, “Daha kısa yaz”, “Takip et” diyebilirsin.</p>
+    </div>
+  </div>
+
+  <div id="askbar" class="askbar" hidden>
+    <span id="askq"></span>
+    <div class="row">
+      <button class="btn sm light" id="yes">Evet</button>
+      <button class="btn sm ghostd" id="no">Hayır</button>
+    </div>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip" data-say="Ben mi haklıyım burada?">Ben mi haklıyım?</button>
+    <button class="chip" data-say="Benim yerime cevap yaz">Benim yerime yaz</button>
+    <button class="chip" data-say="Kanıt ve kaynak göster">Kanıt göster</button>
+    <button class="chip" data-say="Daha kısa ve net yaz">Kısalt</button>
+  </div>
+
+  <form id="form" class="composer" autocomplete="off">
+    <button type="button" id="mic" class="iconbtn mic" title="Konuş">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+    </button>
+    <input id="text" class="field-input" placeholder="Sorunu yaz ya da “Hey Debater” de…" maxlength="2000">
+    <button type="submit" class="iconbtn send" title="Gönder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+</section>
+
+<script type="module" src="js/overlay.js"></script>
+</body>
+</html>

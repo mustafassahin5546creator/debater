@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Debater</string>
+    <string name="accessibility_summary">Tartıştığın ekranı yalnızca sen istediğinde okur ve asistan panelini gösterir.</string>
+    <string name="accessibility_description">Debater bu izinle yalnızca sen "Hey Debater" dediğinde, paneli açtığında ya da takip modunu açtığında ekrandaki uygulamanın yazılarını okur ve asistan panelini diğer uygulamaların üzerinde gösterir. Hiçbir tuşa basmaz, hiçbir mesaj göndermez, şifre alanlarını okumaz ve okuduklarını cihazdan dışarı yalnızca senin seçtiğin yapay zekâya gönderir.</string>
+</resources>

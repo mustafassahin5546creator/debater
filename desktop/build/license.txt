@@ -1,0 +1,22 @@
+﻿DEBATER — KULLANIM ŞARTLARI ÖZETİ VE YASAL UYARI
+
+Debater; internetteki yazılı tartışmalarında ekranı senin isteğinle okuyan, tartışmayı değerlendiren, kanıt arayan ve senin adına gönderebileceğin bir cevap taslağı hazırlayıp panoya kopyalayan bir yapay zekâ yardımcısıdır. Debater hiçbir mesajı kendisi göndermez.
+
+SORUMLULUK TAMAMEN KULLANICIYA AİTTİR
+Hazırlanan taslakları gönderen, düzenleyen ve kullanan sensin. Gönderdiğin her mesajın hukuki ve cezai sorumluluğu tamamen sana aittir.
+
+YASA DIŞI YOLLARDA KULLANMAYINIZ
+Debater'ı hakaret (TCK m.125), tehdit (m.106), nefret ve ayrımcılık (m.122, m.216), halkı yanıltıcı bilgiyi yayma (m.217/A), özel hayatın gizliliğini ihlal (m.134) ve kişisel verileri hukuka aykırı işleme (m.135–136) gibi yasa dışı amaçlarla kullanmak yasaktır.
+
+YAPAY ZEKÂ HATA YAPABİLİR
+Değerlendirmeler ve taslaklar hatalı veya yanlı olabilir. Kaynak bağlantılarını açıp kendin okumalısın.
+
+SANSÜRSÜZ MODELLER
+Model kütüphanesindeki "Sansürsüz" modeller güvenlik filtrelerinden arındırılmıştır ve zararlı içerik üretebilir; kullanımları tamamen senin sorumluluğundadır.
+
+KİŞİSEL VERİLER
+Geliştiricinin sunucusu yoktur; hiçbir veri geliştiriciye gönderilmez. Bulut yapay zekâ seçersen ekran içeriği senin API anahtarınla seçtiğin sağlayıcıya gider. Ayrıntılar uygulamanın ilk açılışında gösterilen KVKK Aydınlatma Metni, Kullanım Şartları, Gizlilik Politikası ve Sorumluluk Reddi metinlerindedir ve https://debater-by-qai.vercel.app/yasal.html adresinde yayındadır.
+
+Uygulama ücretsiz olarak ve "olduğu gibi" sunulur. Bu şartlar Türkiye Cumhuriyeti hukukuna tabidir.
+
+Geliştirici: Mustafa Şahin (QAI) — mustafassahin5546@gmail.com

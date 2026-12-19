@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="debater_black">#000000</color>
+    <color name="debater_white">#FFFFFF</color>
+    <style name="Theme.Debater" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/debater_white</item>
+        <item name="android:statusBarColor">@color/debater_white</item>
+        <item name="android:navigationBarColor">@color/debater_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/debater_black</item>
+    </style>
+</resources>
