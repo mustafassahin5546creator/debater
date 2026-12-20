@@ -1,15 +1,16 @@
 // Debater'ın beyni: ekranı okur, tartışmayı değerlendirir, kullanıcının yerine cevap taslağı yazar, kanıt arar ve
 // takip modunda yeni mesajları fark eder. Windows ve Android'de aynı kod çalışır; platform farkları bridge.js'de.
 import { bridge } from './bridge.js';
-import { withDefaults, TONES, promptOf } from './defaults.js';
+import { withDefaults, toneOf, promptOf } from './defaults.js';
 import { detectPlatform, countChars } from './platforms.js';
 import { connection, chatSmart, parseJson } from './llm.js';
 import { findEvidence } from './search.js';
 
-/** Kişilik (Prompt sayfasından değiştirilebilir) + kullanıcının her şeye eklenen ek talimatı. */
+/** Kişilik (Prompt sayfasından değiştirilebilir) + Tercihler'de seçilen kişilik + kullanıcının her şeye eklenen ek talimatı. */
 function persona(settings) {
   const extra = promptOf(settings, 'extra');
-  return promptOf(settings, 'persona') + (extra ? `\n\nKULLANICININ EK TALİMATI (her zaman uy):\n${extra}` : '');
+  const tone = toneOf(settings);
+  return `${promptOf(settings, 'persona')}\n\nSEÇİLEN KİŞİLİK — ${tone.label} (hem kullanıcıyla konuşurken hem onun adına yazarken her zaman buna uy):\n${tone.desc}` + (extra ? `\n\nKULLANICININ EK TALİMATI (her zaman uy):\n${extra}` : '');
 }
 
 // Karşı tarafa "anlamadım, açıklar mısın" diyen kaçamak taslaklar: görülürse taslak bir kez yeniden yazılır.
@@ -26,15 +27,16 @@ const OFFER_RE = /(yazmamı|vermemi|konuşmamı) ister misin|yazayım mı|konuş
 
 // ------------------------------------------------------------------ niyet
 
+// Kelime sonu için \b yerine (?!\p{L}): \b yalnızca ASCII harfleri tanır, "konuş", "vazgeç", "hı" gibi kelimelerde ters çalışır.
 const INTENTS = [
-  ['stop', /^(kapat|sus|dur|durdur|iptal|vazgeç|stop|cancel|tamam bu kadar)\b/],
+  ['stop', /^(kapat|sus|dur|durdur|iptal|vazgeç|stop|cancel|tamam bu kadar)(?!\p{L})/u],
   ['watchOff', /takib[ie]? (bırak|kapat|durdur|kes)|izlemeyi (bırak|kapat|durdur)|stop watching/],
-  ['watchOn', /takip et|takibe al|izlemeye (başla|al)|izle\b|gözünü (dört|ayırma)|watch (it|this|the)/],
-  ['yes', /^(evet|olur|tamam|yaz|yap|gönder|aynen|tabii|tabi|elbette|lütfen|he|hı hı|kesinlikle|yes|yeah|yep|ok|okay|sure|do it)\b/],
-  ['no', /^(hayır|yok|gerek yok|istemiyorum|boş ?ver|bırak|kalsın|no|nope|nah)\b/],
+  ['watchOn', /takip et|takibe al|izlemeye (başla|al)|izle(?!\p{L})|gözünü (dört|ayırma)|watch (it|this|the)/u],
+  ['yes', /^(evet|olur|tamam|yaz|yap|gönder|aynen|tabii|tabi|elbette|lütfen|he|hı hı|kesinlikle|yes|yeah|yep|ok|okay|sure|do it)(?!\p{L})/u],
+  ['no', /^(hayır|yok|gerek yok|istemiyorum|boş ?ver|bırak|kalsın|no|nope|nah)(?!\p{L})/u],
   ['evidence', /kanıt|kaynak|delil|ispat|referans|link|bağlantı|araştır|source|evidence|proof|citation/],
   ['revise', /daha (kısa|uzun|kibar|sert|net|resmi|resmî|samimi|esprili|komik|nazik|ikna)|kısalt|uzat|yumuşat|sertleştir|tekrar yaz|yeniden yaz|baştan yaz|başka (bir|türlü)|rewrite|shorter|longer/],
-  ['reply', /yerime|cevap (ver|yaz|hazırla)|yanıt (ver|yaz|hazırla)|karşılık (ver|yaz)|mesaj (yaz|hazırla)|ne (yazayım|cevap vereyim|diyeyim)|nasıl cevap|konuş\b|reply|respond|write (a|the|my)/],
+  ['reply', /yerime|cevap (ver|yaz|hazırla)|yanıt (ver|yaz|hazırla)|karşılık (ver|yaz)|mesaj (yaz|hazırla)|ne (yazayım|cevap vereyim|diyeyim)|nasıl cevap|konuş(?!\p{L})|reply|respond|write (a|the|my)/u],
   ['analyze', /haklı|doğru mu|doğruyum|haklıyım|kim haklı|mantıklı mı|yanılıyor|yanılıyor muyum|yanlış mı|tutarlı mı|çelişki|who.?s right|am i right|is (he|she|they) right/],
 ];
 
@@ -151,7 +153,7 @@ function cleanSpoken(t) {
 /** Sesli okunacak cevap en fazla n cümle. */
 function firstSentences(text, n) {
   const parts = text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]+["”]?|\S[^.!?…]*$/g) || [text];
-  return parts.slice(0, n).join(' ').trim();
+  return parts.slice(0, n).map((p) => p.trim()).join(' ');
 }
 
 function hardLimit(text, limit, platformId) {
@@ -270,15 +272,15 @@ export function createAgent({ ui, voice }) {
         system,
         messages: [...s.history, { role: 'user', content: `${screenBlock(scr)}\n\nKULLANICININ SORUSU: ${question}` }],
         image: scr.image,
-        maxTokens: 260,
+        maxTokens: 180,
         temperature: 0.3,
         onText: out.append,
         signal,
       });
       const offer = OFFER_RE.test(text);
-      // Küçük modeller "en fazla 3 cümle" kuralını aşabiliyor: ilk cümleler + teklif sorusu okunur.
+      // Küçük modeller "en fazla 2 cümle" kuralını aşabiliyor: ilk cümleler + teklif sorusu okunur.
       const short = cleanSpoken(dedupe(text));
-      const spoken = offer && !OFFER_RE.test(firstSentences(short, 3)) ? `${firstSentences(short, 3)} Senin yerine cevap yazmamı ister misin?` : firstSentences(short, 4);
+      const spoken = offer && !OFFER_RE.test(firstSentences(short, 2)) ? `${firstSentences(short, 2)} Senin yerine cevap yazmamı ister misin?` : firstSentences(short, 3);
       out.done(spoken);
       remember(question, spoken);
       s.take = spoken;
@@ -294,14 +296,14 @@ export function createAgent({ ui, voice }) {
       ui.status('thinking', 'Düşünüyorum…');
       const out = ui.answer();
       const text = await chatSmart(conn, {
-        system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki içerik bağlamında cevapla. ${SPOKEN} En fazla 4 cümle.`,
+        system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki içerik bağlamında cevapla. ${SPOKEN} En fazla 2 kısa cümle.`,
         messages: [...s.history, { role: 'user', content: `${screenBlock(scr)}\n\nKULLANICININ SORUSU: ${question}` }],
         image: scr.image,
-        maxTokens: 400,
+        maxTokens: 200,
         temperature: 0.4,
         onText: out.append,
         signal,
-      }).then((t) => cleanSpoken(dedupe(t)));
+      }).then((t) => firstSentences(cleanSpoken(dedupe(t)), 3));
       out.done(text);
       remember(question, text);
       const offer = OFFER_RE.test(text);
@@ -318,6 +320,7 @@ export function createAgent({ ui, voice }) {
       const p = scr.platform;
       ui.status('thinking', 'Cevabını yazıyorum…');
       const st = s.settings.style;
+      const tone = toneOf(s.settings);
       const useSources = (withEvidence || st.includeLinks) && s.sources.length;
       const evidence = useSources
         ? `- Aşağıdaki doğrulanmış kaynaklardan en uygun olanına dayan; karakter sınırı yeterliyse en fazla BİR bağlantıyı aynen yaz (başka bağlantı uydurma):\n${s.sources.slice(0, 4).map((x) => `  ${x.url} — ${x.title}`).join('\n')}`
@@ -325,10 +328,12 @@ export function createAgent({ ui, voice }) {
       const system = `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcı ADINA, tartışmadaki son mesaja gönderilecek cevabı yaz.
 Platform: ${p.name}. Karakter sınırı: ${p.limit} (boşluklar dahil) — bunu ASLA aşma. Hedef uzunluk: yaklaşık ${p.target} karakter.
 Kurallar:
-- Üslup: ${TONES[st.tone] || TONES.calm}.
 ${promptOf(s.settings, 'reply')}
 ${evidence}
-${st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef alan, cevaplaması zor tek bir soruyla bitir (açıklama ya da detay isteyen soru sorma).' : ''}
+- Kişilik (${tone.label}): ${tone.desc}
+${st.tone === 'socratic'
+  ? '- SOKRATES MODU: Karşı tarafın iddiasını tek cümleyle an, sonra onu kendi çelişkisine götüren 1-2 keskin soru sor. Cevabı sen verme; mesaj neredeyse tamamen sorulardan oluşsun.'
+  : st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef alan, cevaplaması zor tek bir soruyla bitir (açıklama ya da detay isteyen soru sorma).' : ''}
 - Yalnızca gönderilecek mesajın metnini yaz: tırnak, açıklama, başlık, imza ya da hashtag ekleme.`;
       const parts = [screenBlock(scr)];
       // "Kim haklı?" değerlendirmesi varsa taslak onunla tutarlı olsun (karşı tarafın iddiası, mantık hatası).
@@ -352,8 +357,8 @@ ${st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef
         const again = await write(`${parts.join('\n\n')}\n\nUYARI: Önceki denemen karşı tarafa anlamadığını söyleyen ya da açıklama isteyen bir mesajdı; bu YASAK. Karşı tarafın son mesajının en olası anlamını kabul et ve doğrudan karşı argümanla cevap ver.\nÖNCEKİ (KULLANMA): ${text}`, 0.8);
         if (again) text = again;
       }
-      // Sınırı çok geniş platformlarda (WhatsApp, Telegram) bile cevap doğal uzunlukta kalsın.
-      const soft = Math.min(p.limit, Math.round(p.target * 1.6));
+      // Sınırı çok geniş platformlarda (WhatsApp, Telegram) bile cevap kısa kalsın.
+      const soft = Math.min(p.limit, Math.round(p.target * 1.25));
       if (countChars(text, p.id) > soft && soft < p.limit) text = hardLimit(text, soft, p.id);
       if (countChars(text, p.id) > p.limit) {
         ui.status('thinking', 'Karakter sınırına sığdırıyorum…');
@@ -410,9 +415,9 @@ ${st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef
       const out = ui.answer();
       const block = sources.map((x) => `[${x.n}] ${x.title} — ${x.host}\n${x.snippet || ''}`).join('\n\n');
       const text = await chatSmart(conn, {
-        system: `${persona(s.settings)}\n\nGÖREV: Aşağıdaki kaynaklara dayanarak iddiayı destekleyen ya da çürüten kanıtları özetle. En fazla 4 kısa cümle. Her bilgiden sonra kaynağını [1], [2] biçiminde göster. Kaynaklarda olmayan bilgiyi ekleme; kaynaklar yetersizse bunu açıkça söyle. Bağlantı (URL) yazma.`,
+        system: `${persona(s.settings)}\n\nGÖREV: Aşağıdaki kaynaklara dayanarak iddiayı destekleyen ya da çürüten kanıtları özetle. En fazla 3 kısa cümle. Her bilgiden sonra kaynağını [1], [2] biçiminde göster. Kaynaklarda olmayan bilgiyi ekleme; kaynaklar yetersizse bunu açıkça söyle. Bağlantı (URL) yazma.`,
         messages: [{ role: 'user', content: `İDDİA: ${q.claim || question}\n\nKAYNAKLAR:\n${block}` }],
-        maxTokens: 420,
+        maxTokens: 300,
         temperature: 0.2,
         onText: out.append,
         signal,
@@ -489,7 +494,7 @@ ${st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef
       const raw = await chatSmart(conn, {
         system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Takip ettiğin tartışmada ekranda yeni satırlar belirdi. Kullanıcıya haber vermeye değer mi karar ver ve SADECE JSON döndür: {"notify": true|false, "say": "..."}
 - notify=false: yeni satırlar kullanıcının kendi mesajıysa, tartışmayla ilgisizse (reklam, bildirim, menü) ya da önemli değilse.
-- notify=true: karşı taraf yeni bir şey yazdıysa. "say": sesli okunacak en fazla 2 kısa cümle; karşı tarafın ne yaptığını özetle (ör. "Karşı taraf görüşünü destekleyecek bilgi bulamayınca sana hakaret etti." ya da "Karşı taraf yeni bir iddia ortaya attı: …") ve "Senin yerine cevap vermemi ister misin?" diye bitir.`,
+- notify=true: karşı taraf yeni bir şey yazdıysa. "say": sesli okunacak en fazla 2 kısa cümle; karşı tarafın ne yazdığını özetle (ör. "Karşı taraf yeni bir iddia ortaya attı: …" ya da "Karşı taraf senin örneğine itiraz etti: …"; hakaret ya da mantık hatası ancak açıkça varsa söyle) ve "Senin yerine cevap vermemi ister misin?" diye bitir.`,
         messages: [{ role: 'user', content: `EKRANA YENİ DÜŞEN SATIRLAR (değerlendireceğin bunlar):\n${fromOthers.join('\n')}\n\nBAĞLAM — ${screenBlock(scr)}` }],
         maxTokens: 200,
         temperature: 0.2,

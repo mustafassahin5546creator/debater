@@ -36,6 +36,9 @@ isteğe bağlı Brave/Tavily/Serper/SearXNG). Debater hiçbir mesajı kendisi g�
 - **Prompt sayfası:** Debater'ın kişiliği, cevap yazma kuralları, “Kim haklı?” değerlendirmesi ve her şeye eklenen ek talimat
   uygulamadan değiştirilebilir; boş bırakılan alan varsayılanı kullanır. Debater karşı tarafa “anlamadım, açıklar mısın”
   gibi kaçamak cevaplar yazmaz; yazarsa taslak kendiliğinden yeniden yazdırılır.
+- **Kişilik:** Sakin, kararlı, esprili, resmî, samimi ya da **Sokrates**. Seçilen kişilik hem Debater'ın seninle konuşmasına
+  hem senin adına yazdığı cevaplara uygulanır. Sokrates modu iddia yerine karşı tarafı kendi çelişkisine götüren sorular
+  sorar. Cevaplar kısa tutulur: sesli yanıtlar 2 cümle, taslaklar çoğu platformda 200-250 karakter.
 - **Taşınabilir panel:** Panel başlığından (takip kabarcığı her yerinden) sürüklenir ve yerini hatırlar.
 - **Yapay zekâ seçimi:** 12 sağlayıcı (OpenAI, Claude, Gemini, Groq, OpenRouter, xAI, DeepSeek, Mistral, Cerebras, Ollama,
   LM Studio, özel adres) — API anahtarı, adres, model senin. Anahtarlar şifreli saklanır ve arayüze hiç gelmez.

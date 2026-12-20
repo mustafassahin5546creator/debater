@@ -1,6 +1,6 @@
 // Debater ana penceresi: karşılama + yasal onaylar, yapay zekâ ayarları, model kütüphanesi, ses ve tercihler.
 import { bridge } from './bridge.js';
-import { withDefaults, PROMPTS, promptOf } from './defaults.js';
+import { withDefaults, PROMPTS, TONES, promptOf } from './defaults.js';
 import { DOCUMENTS, VERSION, UPDATED, CLOUD_CONSENT, AGE_CONSENT, docHtml, WEB } from './legal.js';
 import { PROVIDERS, provider, listModels, connection, chat } from './llm.js';
 import { loadCatalog, verdict, gb, totalBytes, filterModels } from './catalog.js';
@@ -23,7 +23,7 @@ const st = {
   query: '',
   llama: {},
   perms: {},
-  version: '1.0.1',
+  version: '1.0.2',
   providerModels: [],
 };
 
@@ -339,7 +339,7 @@ function pagePrefs() {
     <header><h1>Tercihler</h1><p>Debater'ın senin adına nasıl yazacağını ve nasıl davranacağını ayarla.</p></header>
     <div class="section-title">Yazım tarzı</div>
     <div class="card pad0">
-      ${setting('Üslup', 'Hazırlanan cevapların tonu.', `<select class="input" style="width:220px" data-set="style.tone">${Object.entries({ calm: 'Sakin ve mantıklı', firm: 'Kararlı ve net', witty: 'Zeki ve esprili', formal: 'Resmî', friendly: 'Samimi' }).map(([k, l]) => opt(k, l, s.style.tone)).join('')}</select>`)}
+      ${setting('Kişilik ve üslup', 'Debater\'ın seninle konuşma tarzı ve senin adına yazdığı cevapların tonu. Sokrates: iddia yerine karşı tarafı kendi çelişkisine götüren sorular sorar.', `<select class="input" style="width:220px" data-set="style.tone">${Object.entries(TONES).map(([k, t]) => opt(k, t.label, s.style.tone)).join('')}</select>`)}
       ${setting('Senin adın / kullanıcı adların', 'Ekranda hangi mesajların sana ait olduğunu anlamasına yardım eder (ör. @ahmet, Ahmet Y.).', `<input class="input" style="width:220px" data-set="style.myNames" value="${esc(s.style.myNames)}" placeholder="@kullaniciadi">`)}
       ${setting('Cevabı bir soruyla bitir', 'Karşı tarafı düşünmeye davet eder.', sw('style.endWithQuestion'))}
       ${setting('Uygunsa kaynak linki ekle', 'Kanıt bulunduysa ve karakter sınırı yetiyorsa bir doğrulanmış link eklenir.', sw('style.includeLinks'))}
