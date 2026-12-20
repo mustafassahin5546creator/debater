@@ -26,3 +26,6 @@ android/app/src/main/jniLibs/
 web/.vercel/
 web/.env*
 Kurulum/
+
+# Claude Code yerel ayarları
+.claude/
