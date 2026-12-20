@@ -113,6 +113,11 @@ const ui = {
         scrollDown();
         fit();
       },
+      reset() {
+        text = '';
+        body.textContent = '';
+        count.textContent = `0 / ${platform.limit}`;
+      },
       done({ text: finalText, count: n, limit, copied }) {
         body.classList.remove('caret');
         body.textContent = finalText;
@@ -197,7 +202,9 @@ function fit() {
     fitQueued = false;
     const target = mini.hidden ? panel : mini;
     const r = target.getBoundingClientRect();
-    bridge.invoke('overlay.resize', { width: Math.ceil(r.width) + 16, height: Math.ceil(r.height) + 16, mini: !mini.hidden }).catch(() => {});
+    // drag: pencerenin üstünden itibaren sürükleme bölgesinin (panel başlığı) bittiği yer; Android'de sürüklemeyi yerel taraf yapar.
+    const drag = mini.hidden ? $('drag').getBoundingClientRect().bottom : r.bottom;
+    bridge.invoke('overlay.resize', { width: Math.ceil(r.width) + 16, height: Math.ceil(r.height) + 16, mini: !mini.hidden, drag: Math.ceil(drag) }).catch(() => {});
   });
 }
 new ResizeObserver(fit).observe(panel);
@@ -222,7 +229,36 @@ function collapse() {
   voice.stopSpeaking();
 }
 
+// Windows: takip kabarcığı sürüklenebilir, dokunup bırakınca açılır (panel başlığını Windows kendisi sürükler).
+let miniDrag = null;
+let miniDragged = false;
+if (bridge.isDesktop) {
+  mini.addEventListener('pointerdown', (e) => {
+    miniDrag = { x: e.screenX, y: e.screenY, moved: false };
+    mini.setPointerCapture(e.pointerId);
+  });
+  mini.addEventListener('pointermove', (e) => {
+    if (!miniDrag) return;
+    const dx = e.screenX - miniDrag.x;
+    const dy = e.screenY - miniDrag.y;
+    if (!miniDrag.moved && Math.hypot(dx, dy) < 5) return;
+    miniDrag.moved = true;
+    bridge.invoke('overlay.drag', { dx, dy }).catch(() => {});
+  });
+  mini.addEventListener('pointerup', (e) => {
+    if (miniDrag?.moved) {
+      miniDragged = true;
+      bridge.invoke('overlay.drag', { dx: e.screenX - miniDrag.x, dy: e.screenY - miniDrag.y, end: true }).catch(() => {});
+    }
+    miniDrag = null;
+  });
+}
+
 mini.addEventListener('click', () => {
+  if (miniDragged) {
+    miniDragged = false;
+    return;
+  }
   expand();
   bridge.invoke('overlay.show', { focus: true }).catch(() => {});
 });

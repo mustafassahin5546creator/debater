@@ -134,7 +134,7 @@ function makeMock() {
     'overlay.focus': () => ({}),
     'watch.start': () => ({}),
     'watch.stop': () => ({}),
-    'app.version': () => ({ version: '1.0.0', platform: 'web' }),
+    'app.version': () => ({ version: '1.0.1', platform: 'web' }),
     'app.openMain': () => ({}),
     'perm.status': () => ({ accessibility: true, microphone: true, notifications: true }),
     'http.request': async ({ url, method = 'GET', headers = {}, body, timeoutMs = 15000 }) => {

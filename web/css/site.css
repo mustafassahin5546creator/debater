@@ -13,7 +13,8 @@
   --paper: #fff;
   --display: 'Montserrat', 'Inter', system-ui, sans-serif;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light;
+  /* Telefon tarayıcılarının zorla karartması siyah-beyaz tasarımı bozmasın (logolar kayboluyor). */
+  color-scheme: only light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

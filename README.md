@@ -33,6 +33,10 @@ isteğe bağlı Brave/Tavily/Serper/SearXNG). Debater hiçbir mesajı kendisi g�
 - **Ekran okuma:** Windows'ta pencerenin görüntüsü + Windows'un yerleşik Türkçe karakter tanıması (OCR), Android'de
   erişilebilirlik servisi. Satırlar konumlarıyla okunur: sohbet uygulamalarında sağdaki balonların senin olduğunu bilir.
   Görsel destekleyen modellere ekran görüntüsü de gider.
+- **Prompt sayfası:** Debater'ın kişiliği, cevap yazma kuralları, “Kim haklı?” değerlendirmesi ve her şeye eklenen ek talimat
+  uygulamadan değiştirilebilir; boş bırakılan alan varsayılanı kullanır. Debater karşı tarafa “anlamadım, açıklar mısın”
+  gibi kaçamak cevaplar yazmaz; yazarsa taslak kendiliğinden yeniden yazdırılır.
+- **Taşınabilir panel:** Panel başlığından (takip kabarcığı her yerinden) sürüklenir ve yerini hatırlar.
 - **Yapay zekâ seçimi:** 12 sağlayıcı (OpenAI, Claude, Gemini, Groq, OpenRouter, xAI, DeepSeek, Mistral, Cerebras, Ollama,
   LM Studio, özel adres) — API anahtarı, adres, model senin. Anahtarlar şifreli saklanır ve arayüze hiç gelmez.
 - **Cihazda çalışan modeller (llama.cpp):** 58 model; telefonda 29'u (Gemma 4 E2B/E4B, Qwen3.5 0.8B–4B, LFM2.5, Gemma 3,

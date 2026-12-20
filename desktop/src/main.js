@@ -1,6 +1,6 @@
 // Debater (Windows) ana süreci: ana pencere, ekranın altındaki asistan paneli, sistem tepsisi, kısayol, debater://
 // protokolü ve arayüzün çağırdığı yerel işlemler (ekran okuma, pano, ağ, model indirme, llama.cpp, ses).
-const { app, BrowserWindow, ipcMain, protocol, shell, clipboard, globalShortcut, Tray, Menu, screen: displays, nativeImage, session, Notification } = require('electron');
+const { app, BrowserWindow, ipcMain, protocol, shell, clipboard, globalShortcut, Tray, Menu, screen: displays, nativeImage, session, Notification, nativeTheme } = require('electron');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -78,7 +78,7 @@ function createMain() {
     minHeight: 620,
     title: 'Debater',
     icon: ICON,
-    backgroundColor: '#ffffff',
+    backgroundColor: ({ dark: true, system: nativeTheme.shouldUseDarkColors })[store.read('theme', 'system')] ? '#000000' : '#ffffff',
     autoHideMenuBar: true,
     show: false,
     webPreferences: webPrefs(),
@@ -134,6 +134,15 @@ function createOverlay() {
   // Panel, Debater'ın kendi ekran yakalamasına (ve diğer ekran kayıtlarına) girmez.
   overlay.setContentProtection(true);
   overlay.loadURL('debater://app/overlay.html');
+  // Sürükleme sürerken içerik büyüse de pencere yerine çekilmez; bırakınca yeni yer hatırlanır.
+  overlay.on('will-move', () => (movingUntil = Date.now() + 500));
+  overlay.on('moved', () => {
+    movingUntil = 0;
+    const b = overlay.getBounds();
+    if (placed && Math.abs(b.x - placed.x) <= 2 && Math.abs(b.y - placed.y) <= 2) return;
+    rememberAnchor(b);
+    placeOverlay();
+  });
   overlay.on('close', (e) => {
     if (!quitting) {
       e.preventDefault();
@@ -143,17 +152,41 @@ function createOverlay() {
   overlay.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 }
 
+// Kullanıcı paneli sürüklediyse yeri hatırlanır (panel: alt kenarın ortası, kabarcık: sağ alt köşe); panel
+// büyüyüp küçülürken alt kenarı orada sabit kalır, ekranın altına geri ışınlanmaz.
+let anchors = null;
+let placed = null;
+let movingUntil = 0;
+let dragStart = null;
+
 function placeOverlay() {
   if (!overlay) return;
-  const t = scr.target();
-  const point = t ? displays.screenToDipPoint({ x: t.x + t.w / 2, y: t.y + t.h / 2 }) : displays.getCursorScreenPoint();
-  const area = displays.getDisplayNearestPoint(point).workArea;
+  if (Date.now() < movingUntil) return;
+  anchors = anchors || store.read('ui.overlayAnchors', {}) || {};
   const { mini } = overlayMode;
+  const a = anchors[mini ? 'mini' : 'panel'];
+  const t = scr.target();
+  const point = a ? { x: Math.round(a.x), y: Math.round(a.y) } : t ? displays.screenToDipPoint({ x: t.x + t.w / 2, y: t.y + t.h / 2 }) : displays.getCursorScreenPoint();
+  const area = displays.getDisplayNearestPoint(point).workArea;
   const width = Math.round(Math.min(mini ? 220 : 720, Math.max(mini ? 120 : 380, overlayMode.width), area.width - 16));
   const height = Math.round(Math.min(area.height - 16, Math.max(54, overlayMode.height)));
-  const x = mini ? area.x + area.width - width - 16 : area.x + Math.round((area.width - width) / 2);
-  const y = area.y + area.height - height - (mini ? 16 : 10);
-  overlay.setBounds({ x, y, width, height });
+  let x = mini ? area.x + area.width - width - 16 : area.x + Math.round((area.width - width) / 2);
+  let y = area.y + area.height - height - (mini ? 16 : 10);
+  if (a) {
+    x = Math.round(mini ? a.x - width : a.x - width / 2);
+    y = Math.round(a.y - height);
+  }
+  x = Math.min(Math.max(x, area.x), area.x + area.width - width);
+  y = Math.min(Math.max(y, area.y), area.y + area.height - height);
+  placed = { x, y, width, height };
+  overlay.setBounds(placed);
+}
+
+function rememberAnchor(b) {
+  anchors = anchors || store.read('ui.overlayAnchors', {}) || {};
+  anchors[overlayMode.mini ? 'mini' : 'panel'] = overlayMode.mini ? { x: b.x + b.width, y: b.y + b.height } : { x: b.x + b.width / 2, y: b.y + b.height };
+  placed = b;
+  store.update({ ui: { overlayAnchors: anchors } });
 }
 
 function showOverlay(focus) {
@@ -236,6 +269,8 @@ const METHODS = {
   'sys.info': () => sysInfo(),
   'app.version': () => ({ version: app.getVersion(), platform: 'desktop' }),
   'app.openMain': ({ page } = {}) => showMain(page),
+  'app.systemTheme': () => ({ dark: nativeTheme.shouldUseDarkColors }),
+  'app.theme': ({ dark }) => mainWindow?.setBackgroundColor(dark ? '#000000' : '#ffffff'),
   'app.quit': () => {
     quitting = true;
     app.quit();
@@ -255,6 +290,19 @@ const METHODS = {
     if (overlay?.isVisible()) placeOverlay();
   },
   'overlay.focus': () => {},
+  // Takip kabarcığının sürüklenmesi (dx, dy: sürükleme başından beri ekran pikseli).
+  'overlay.drag': ({ dx, dy, end }) => {
+    if (!overlay) return;
+    dragStart = dragStart || overlay.getBounds();
+    const b = { ...dragStart, x: Math.round(dragStart.x + dx), y: Math.round(dragStart.y + dy) };
+    movingUntil = end ? 0 : Date.now() + 500;
+    overlay.setBounds(b);
+    placed = b;
+    if (end) {
+      dragStart = null;
+      rememberAnchor(b);
+    }
+  },
   'screen.capture': ({ image }) => scr.capture({ image }),
   'watch.start': ({ interval }) =>
     scr.startWatch(
@@ -311,6 +359,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => cb(['media', 'clipboard-sanitized-write'].includes(permission) && wc.getURL().startsWith('debater://')));
   session.defaultSession.setPermissionCheckHandler((wc, permission) => ['media', 'clipboard-sanitized-write'].includes(permission) && (!wc || wc.getURL().startsWith('debater://')));
   llama.setEmitter(broadcast);
+  nativeTheme.on('updated', () => broadcast('app:systemTheme', { dark: nativeTheme.shouldUseDarkColors }));
   llama.loadCatalog(WWW);
   scr.start().catch(() => {});
   scr.track();

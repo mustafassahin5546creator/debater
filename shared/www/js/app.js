@@ -1,6 +1,6 @@
 // Debater ana penceresi: karşılama + yasal onaylar, yapay zekâ ayarları, model kütüphanesi, ses ve tercihler.
 import { bridge } from './bridge.js';
-import { withDefaults, TONES } from './defaults.js';
+import { withDefaults, PROMPTS, promptOf } from './defaults.js';
 import { DOCUMENTS, VERSION, UPDATED, CLOUD_CONSENT, AGE_CONSENT, docHtml, WEB } from './legal.js';
 import { PROVIDERS, provider, listModels, connection, chat } from './llm.js';
 import { loadCatalog, verdict, gb, totalBytes, filterModels } from './catalog.js';
@@ -23,7 +23,7 @@ const st = {
   query: '',
   llama: {},
   perms: {},
-  version: '1.0.0',
+  version: '1.0.1',
   providerModels: [],
 };
 
@@ -34,6 +34,7 @@ const ICONS = {
   voice: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>',
   prefs: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   legal: '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  prompt: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>',
   cloud: '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9.5 4.3 4.3 0 0 1 18 18z"/>',
   chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
@@ -43,6 +44,7 @@ const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const PAGES = [
   ['home', 'Ana sayfa'],
   ['ai', 'Yapay zekâ'],
+  ['prompt', 'Prompt'],
   ['models', 'Modeller'],
   ['voice', 'Ses'],
   ['prefs', 'Tercihler'],
@@ -80,11 +82,25 @@ async function save(patch) {
   return st.settings;
 }
 
+// "Sistem" görünümü: Android WebView'un prefers-color-scheme'i uygulama temasına bağlı olduğundan telefonun gerçek
+// karanlık mod durumu yerel taraftan da sorulur (app.systemTheme / app:systemTheme).
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+let systemDark = darkQuery.matches;
+let shownDark = null;
+
 function applyTheme() {
   const t = st.settings.theme;
-  const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark = t === 'dark' || (t === 'system' && systemDark);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  // Pencere arka planı ve telefonun durum/gezinme çubukları da sayfayla aynı renge geçsin.
+  if (dark !== shownDark) bridge.invoke('app.theme', { dark }).catch(() => {});
+  shownDark = dark;
 }
+
+darkQuery.addEventListener('change', (e) => {
+  systemDark = e.matches;
+  applyTheme();
+});
 
 const sw = (path, extra = '') => `<label class="switch"><input type="checkbox" data-set="${path}" ${getPath(st.settings, path) ? 'checked' : ''} ${extra}><i></i></label>`;
 const setting = (title, desc, control) => `<div class="setting"><div class="txt"><b>${title}</b>${desc ? `<span>${desc}</span>` : ''}</div>${control}</div>`;
@@ -109,7 +125,7 @@ function pageHome() {
   <div class="page">
     <header><h1>Tartışmalarında yanındayım</h1><p>“Hey Debater” de ya da paneli aç; ekranındaki tartışmayı okuyup sana yardım edeyim.</p></header>
     <div class="hero">
-      <img src="img/emblem-white.png" alt="">
+      <img class="only-light" src="img/emblem-white.png" alt=""><img class="only-dark" src="img/emblem-black.png" alt="">
       <div class="stack" style="gap:10px">
         <div><h2>“Hey Debater, ben mi haklıyım?”</h2><p>Ekranı okurum, kimin haklı olduğunu söylerim; “evet” dersen senin yerine cevap yazıp panoya kopyalarım. Kanıt istersen doğrulanmış linkler bulurum.</p></div>
         <div class="row" style="flex-wrap:wrap">
@@ -348,7 +364,46 @@ function pagePrefs() {
       ${setting('SearXNG adresi', 'Kendi SearXNG sunucun varsa (JSON çıktısı açık olmalı).', `<input class="input" style="width:240px" data-set="search.searxng" value="${esc(s.search.searxng)}" placeholder="https://searx.ornek.com">`)}
     </div>
     <p class="muted small">Linkler yapay zekâya yazdırılmaz: yalnızca gerçek arama sonuçlarından gelir ve gösterilmeden önce açılıp açılmadıkları denetlenir.</p>
+    <div class="card pad0">
+      ${setting('Debater\'ın prompt\'u', 'Kişiliğini, cevap yazma ve değerlendirme kurallarını değiştir.', '<button class="btn sm ghost" data-go="prompt">Düzenle</button>')}
+      ${setting('Yasal ve hakkında', 'KVKK, kullanım şartları, sürüm ve güncellemeler.', '<button class="btn sm ghost" data-go="legal">Aç</button>')}
+    </div>
   </div>`;
+}
+
+const PROMPT_BOXES = [
+  ['persona', 'Kişilik', 'Debater kim, nasıl düşünür, neyi asla yapmaz. Her görevde (kim haklı, cevap yazma, kanıt, takip) kullanılır.', 9],
+  ['reply', 'Cevap yazma kuralları', 'Senin yerine yazılan mesajın kuralları. Platformun karakter sınırı, üslup ve kaynaklar ayrıca otomatik eklenir.', 9],
+  ['analyze', '“Kim haklı?” değerlendirmesi', 'Sorduğunda kimin haklı olduğunu nasıl söyleyeceği. Cevap sesli okunduğu için kısa tutman önerilir.', 5],
+  ['extra', 'Ek talimat', 'Her şeye eklenir. Ör. “Daha sert ve iddialı ol”, “Cevaplarda futbol benzetmeleri kullan”.', 4],
+];
+
+function pagePrompt() {
+  const saved = st.settings.prompts || {};
+  const box = ([key, title, desc, rows]) => `
+    <div class="card stack" style="gap:8px" data-pbox="${key}">
+      <div class="row"><b class="grow">${title}</b><span class="badge ${String(saved[key] || '').trim() ? 'solid' : ''}" data-pbadge>${String(saved[key] || '').trim() ? 'Değiştirildi' : 'Varsayılan'}</span></div>
+      <p class="muted small" style="margin:0">${desc}</p>
+      <textarea class="input prompt-box scroll-thin" rows="${rows}" data-prompt="${key}" spellcheck="false" ${key === 'extra' ? 'placeholder="Boş: ek talimat yok"' : ''}>${esc(promptOf(st.settings, key))}</textarea>
+      <div class="row"><button class="btn sm" data-act="prompt-save" data-key="${key}">Kaydet</button><button class="btn sm ghost" data-act="prompt-reset" data-key="${key}">${key === 'extra' ? 'Temizle' : 'Varsayılana döndür'}</button></div>
+    </div>`;
+  return `
+  <div class="page">
+    <header><h1>Prompt</h1><p>Debater'ın nasıl düşünüp nasıl yazacağını buradan değiştirebilirsin. Değişiklik bir sonraki soruda geçerli olur; alanı boşaltırsan varsayılan kullanılır.</p></header>
+    ${PROMPT_BOXES.map(box).join('')}
+    <div class="notice">Ekrandaki yazılar, hangi uygulamada olduğun, karakter sınırı ve bulunan kaynaklar her istekte Debater tarafından otomatik eklenir; bunları buraya yazmana gerek yok.</div>
+  </div>`;
+}
+
+/** Varsayılanla aynı metin boş kaydedilir: böylece varsayılan ileride iyileşirse kullanıcı da yararlanır. */
+async function savePrompt(key, value) {
+  const v = String(value || '').trim() === PROMPTS[key].trim() ? '' : String(value || '');
+  await save({ prompts: { [key]: v } });
+  const b = main.querySelector(`[data-pbox="${key}"] [data-pbadge]`);
+  if (b) {
+    b.textContent = v.trim() ? 'Değiştirildi' : 'Varsayılan';
+    b.classList.toggle('solid', !!v.trim());
+  }
 }
 
 function pageLegal() {
@@ -371,12 +426,13 @@ function pageLegal() {
   </div>`;
 }
 
-const RENDER = { home: pageHome, ai: pageAi, models: pageModels, voice: pageVoice, prefs: pagePrefs, legal: pageLegal };
+const RENDER = { home: pageHome, ai: pageAi, prompt: pagePrompt, models: pageModels, voice: pageVoice, prefs: pagePrefs, legal: pageLegal };
 
 function renderNav() {
   const item = ([k, l]) => `<button class="nav ${st.page === k ? 'on' : ''}" data-go="${k}">${icon(k)}<span>${l}</span></button>`;
   $('#nav').innerHTML = PAGES.map(item).join('');
-  $('#tabbar').innerHTML = PAGES.map(([k, l]) => `<button class="${st.page === k ? 'on' : ''}" data-go="${k}">${icon(k)}<span>${l}</span></button>`).join('');
+  // Telefonun alt çubuğuna 6 sekme sığar: Yasal, Tercihler sayfasının sonundan açılır.
+  $('#tabbar').innerHTML = PAGES.filter(([k]) => k !== 'legal').map(([k, l]) => `<button class="${st.page === k || (k === 'prefs' && st.page === 'legal') ? 'on' : ''}" data-go="${k}">${icon(k)}<span>${l}</span></button>`).join('');
 }
 
 function render() {
@@ -474,6 +530,18 @@ document.addEventListener('click', async (e) => {
       return render();
     case 'test-voice':
       return bridge.invoke('tts.test', { text: 'Merhaba, ben Debater. Tartışmalarında yanındayım.' }).catch((err) => toast(err.message));
+    case 'prompt-save': {
+      const k = t.dataset.key;
+      await savePrompt(k, main.querySelector(`[data-prompt="${k}"]`)?.value);
+      return toast('Prompt kaydedildi. Bir sonraki soruda kullanılacak.');
+    }
+    case 'prompt-reset': {
+      const k = t.dataset.key;
+      await savePrompt(k, '');
+      const ta = main.querySelector(`[data-prompt="${k}"]`);
+      if (ta) ta.value = PROMPTS[k];
+      return toast(k === 'extra' ? 'Ek talimat temizlendi.' : 'Varsayılana döndürüldü.');
+    }
     case 'update':
       return checkUpdate(true);
     case 'revoke':
@@ -484,6 +552,9 @@ document.addEventListener('click', async (e) => {
 });
 
 document.addEventListener('change', async (e) => {
+  // Prompt alanları başka yere dokununca da kaydedilir (sayfa yeniden çizilmez, yazarken imleç kaybolmasın).
+  const pr = e.target.closest('[data-prompt]');
+  if (pr) return savePrompt(pr.dataset.prompt, pr.value);
   const el = e.target.closest('[data-set]');
   if (!el) return;
   const path = el.dataset.set;
@@ -597,7 +668,7 @@ function onboarding() {
     const step = steps[i];
     if (step === 'welcome') {
       box.innerHTML = `<div class="box"><div class="welcome">
-        <img class="logo" src="img/logo-black.png" alt="Debater">
+        <img class="logo only-light" src="img/logo-black.png" alt="Debater"><img class="logo only-dark" src="img/logo-white.png" alt="Debater">
         <h1>Tartışmalarında yanında.</h1>
         <p>Debater internetteki yazışmalarını senin isteğinle okur, kimin haklı olduğunu söyler, istersen senin yerine saygılı ve kanıta dayalı bir cevap yazıp panoya kopyalar.</p>
         <button class="btn" data-n>Başlayalım</button></div>${dots()}</div>`;
@@ -692,6 +763,10 @@ bridge.on('settings:changed', (s) => {
   applyTheme();
 });
 bridge.on('main:navigate', (page) => RENDER[page] && go(page));
+bridge.on('app:systemTheme', (m) => {
+  systemDark = !!m?.dark;
+  applyTheme();
+});
 
 async function refreshPerms() {
   if (!isAndroid) return;
@@ -720,6 +795,8 @@ bridge.on('app:resume', () => refreshPerms());
   st.version = ver?.version || st.version;
   $('#ver').textContent = `Sürüm ${st.version}`;
   st.llama = (await bridge.invoke('llama.status').catch(() => ({}))) || {};
+  const sysTheme = await bridge.invoke('app.systemTheme').catch(() => null);
+  if (typeof sysTheme?.dark === 'boolean') systemDark = sysTheme.dark;
   applyTheme();
   await refreshPerms();
   const hash = location.hash.slice(1);

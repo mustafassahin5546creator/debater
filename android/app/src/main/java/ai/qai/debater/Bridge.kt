@@ -63,6 +63,8 @@ class Bridge(private val context: Context, private val view: WebView) {
         "sys.info" -> SysInfo.get(context)
         "app.version" -> JSONObject().put("version", BuildConfig.VERSION_NAME).put("platform", "android")
         "app.openMain" -> MainActivity.open(context, a.optString("page"))
+        "app.systemTheme" -> JSONObject().put("dark", MainActivity.systemDark(context))
+        "app.theme" -> MainActivity.pageTheme(a.optBoolean("dark"))
         "app.quit" -> MainActivity.close()
         "shell.open" -> {
             val url = a.getString("url")
@@ -78,7 +80,7 @@ class Bridge(private val context: Context, private val view: WebView) {
         }
         "overlay.show" -> service().show(a.optBoolean("focus"), a.optBoolean("open"))
         "overlay.hide" -> service().hide(keepWatching = true)
-        "overlay.resize" -> service().resize(a.optDouble("width", 360.0), a.optDouble("height", 300.0), a.optBoolean("mini"))
+        "overlay.resize" -> service().resize(a.optDouble("width", 360.0), a.optDouble("height", 300.0), a.optBoolean("mini"), a.optDouble("drag", 0.0))
         "overlay.focus" -> service().setFocusable(a.optBoolean("focusable"))
         "screen.capture" -> service().capture(a.optBoolean("image"))
         "watch.start" -> service().startWatch(a.optDouble("interval", 3.0))

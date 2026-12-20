@@ -23,7 +23,7 @@ body.app { overflow: hidden; }
 .hero h2 { font-size: 20px; }
 .hero p { margin: 6px 0 0; opacity: 0.75; }
 .hero .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.hero .btn.ghost { background: transparent; color: var(--paper); border-color: rgba(255,255,255,.35); }
+.hero .btn.ghost { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 35%, transparent); }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .setting { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -65,6 +65,7 @@ body.app { overflow: hidden; }
 .model .prog { display: flex; flex-direction: column; gap: 5px; }
 .model .prog .small { display: flex; justify-content: space-between; color: var(--muted); }
 .model .err { color: var(--fg); font-size: 12.5px; border-left: 2px solid var(--fg); padding-left: 8px; }
+.prompt-box { min-height: 96px; font-size: 13px; line-height: 1.55; }
 .notice { padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line-2); color: var(--fg-2); font-size: 13px; }
 
 /* karşılama ve yasal onay */

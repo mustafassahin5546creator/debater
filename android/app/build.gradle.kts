@@ -22,8 +22,8 @@ android {
         applicationId = "ai.qai.debater"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         // llama.cpp yalnızca 64-bit ARM için gelir; x86_64 (emülatör, Chromebook) bulut yapay zekâyla çalışır.
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")

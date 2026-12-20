@@ -16,6 +16,8 @@ import android.util.Base64
 import android.view.Display
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -36,6 +38,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import kotlin.coroutines.resume
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -153,6 +156,12 @@ class DebaterService : AccessibilityService() {
                 }
                 return super.dispatchKeyEvent(event)
             }
+
+            // Başlıktan (takip kabarcığında her yerden) sürüklenince pencere parmakla taşınır; parmak kıpırdamadan
+            // bırakılırsa dokunuş sayfaya gider (düğmeler, kabarcığı açma).
+            override fun onInterceptTouchEvent(e: MotionEvent): Boolean = dragTouch(e, intercepting = true)
+
+            override fun onTouchEvent(e: MotionEvent): Boolean = dragTouch(e, intercepting = false) || super.onTouchEvent(e)
         }
         f.addView(w, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         web = w
@@ -180,10 +189,12 @@ class DebaterService : AccessibilityService() {
         }
     }
 
-    fun resize(widthCss: Double, heightCss: Double, mini: Boolean) {
+    fun resize(widthCss: Double, heightCss: Double, mini: Boolean, dragCss: Double = 0.0) {
         main.post {
             val d = resources.displayMetrics.density
             val screenH = resources.displayMetrics.heightPixels
+            isMini = mini
+            dragZone = (dragCss * d).roundToInt()
             params.height = (heightCss * d).roundToInt().coerceIn((48 * d).roundToInt(), (screenH * 0.85).roundToInt())
             if (mini) {
                 params.width = (widthCss * d).roundToInt()
@@ -192,8 +203,67 @@ class DebaterService : AccessibilityService() {
                 params.width = WindowManager.LayoutParams.MATCH_PARENT
                 params.gravity = Gravity.BOTTOM
             }
+            // Kullanıcının taşıdığı yer korunur; panel büyüyünce ekrandan taşmayacak kadar aşağı iner.
+            if (!dragging) {
+                params.x = if (mini) pos.getInt("miniX", 0) else 0
+                params.y = pos.getInt(if (mini) "miniY" else "panelY", 0)
+            }
+            clampPosition()
             if (attached) runCatching { wm.updateViewLayout(frame, params) }
         }
+    }
+
+    // ------------------------------------------------------------------ sürükleme
+
+    private val pos by lazy { getSharedPreferences("overlay", Context.MODE_PRIVATE) }
+    private val touchSlop by lazy { ViewConfiguration.get(this).scaledTouchSlop }
+    private var isMini = false
+    private var dragZone = 0
+    private var tracking = false
+    private var dragging = false
+    private var downX = 0f
+    private var downY = 0f
+    private var startX = 0
+    private var startY = 0
+
+    private fun dragTouch(e: MotionEvent, intercepting: Boolean): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> if (intercepting) {
+                tracking = isMini || e.y <= dragZone
+                dragging = false
+                downX = e.rawX
+                downY = e.rawY
+                startX = params.x
+                startY = params.y
+            }
+            MotionEvent.ACTION_MOVE -> {
+                if (tracking && !dragging && (abs(e.rawX - downX) > touchSlop || abs(e.rawY - downY) > touchSlop)) dragging = true
+                if (dragging && !intercepting) {
+                    // Gravity BOTTOM (ve kabarcıkta END): y alttan, x sağdan uzaklık.
+                    if (isMini) params.x = startX - (e.rawX - downX).roundToInt()
+                    params.y = startY - (e.rawY - downY).roundToInt()
+                    clampPosition()
+                    if (attached) runCatching { wm.updateViewLayout(frame, params) }
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (dragging && !intercepting) {
+                    pos.edit().apply { if (isMini) putInt("miniX", params.x).putInt("miniY", params.y) else putInt("panelY", params.y) }.apply()
+                }
+                if (!intercepting || !dragging) {
+                    tracking = false
+                    dragging = false
+                }
+            }
+        }
+        return dragging
+    }
+
+    private fun clampPosition() {
+        val dm = resources.displayMetrics
+        val w = if (params.width > 0) params.width else dm.widthPixels
+        params.y = params.y.coerceIn(0, (dm.heightPixels - params.height).coerceAtLeast(0))
+        params.x = if (isMini) params.x.coerceIn(0, (dm.widthPixels - w).coerceAtLeast(0)) else 0
     }
 
     /** Yazı alanına dokununca klavye açılabilsin diye pencere geçici olarak odaklanabilir yapılır. */

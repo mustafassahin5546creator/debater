@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Telefon karanlık moddayken açılışta beyaz parlama olmasın; sayfa yüklenince renkleri arayüzün teması belirler. -->
+    <style name="Theme.Debater" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/debater_black</item>
+        <item name="android:statusBarColor">@color/debater_black</item>
+        <item name="android:navigationBarColor">@color/debater_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/debater_white</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+    </style>
+</resources>

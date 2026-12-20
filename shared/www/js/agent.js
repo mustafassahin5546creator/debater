@@ -1,17 +1,19 @@
 // Debater'ın beyni: ekranı okur, tartışmayı değerlendirir, kullanıcının yerine cevap taslağı yazar, kanıt arar ve
 // takip modunda yeni mesajları fark eder. Windows ve Android'de aynı kod çalışır; platform farkları bridge.js'de.
 import { bridge } from './bridge.js';
-import { withDefaults, TONES } from './defaults.js';
+import { withDefaults, TONES, promptOf } from './defaults.js';
 import { detectPlatform, countChars } from './platforms.js';
 import { connection, chatSmart, parseJson } from './llm.js';
 import { findEvidence } from './search.js';
 
-const PERSONA = `Sen Debater'sın: internetteki yazılı tartışmalarda kullanıcının yanında duran, dürüst, mantıklı ve sakin bir münazara asistanısın.
-- Kullanıcıya "sen" diye hitap et ve Türkçe konuş (kullanıcı başka dilde sorarsa o dilde).
-- Tarafsız ol: kullanıcı haksızsa bunu nazikçe ama açıkça söyle; dalkavukluk yapma.
-- Mantık hatalarını adıyla belirt: çelişki, kişiye saldırı (ad hominem), saman adam, aceleci genelleme, kaynaksız iddia, konuyu saptırma, yanlış ikilem.
-- Bilmediğin bilgiyi, istatistiği ya da kaynağı uydurma. Bağlantı (URL) yazma; kaynaklar kullanıcıya ayrıca gösterilir.
-- Hakaret, küfür, tehdit, nefret söylemi ve aşağılama üretme; karşı taraf hakaret etse bile.`;
+/** Kişilik (Prompt sayfasından değiştirilebilir) + kullanıcının her şeye eklenen ek talimatı. */
+function persona(settings) {
+  const extra = promptOf(settings, 'extra');
+  return promptOf(settings, 'persona') + (extra ? `\n\nKULLANICININ EK TALİMATI (her zaman uy):\n${extra}` : '');
+}
+
+// Karşı tarafa "anlamadım, açıklar mısın" diyen kaçamak taslaklar: görülürse taslak bir kez yeniden yazılır.
+const DEFLECT_RE = /anlamakta (güçlük|zorlan)|anla(yama|ma)dım|tam olarak anla|ne demek iste(diğini|din)|açıklar mısın|açıklayabilir misin|açıklayabilirsen|detaylandır|netleştir|biraz daha (açık|detay)|i (don'?t|do not) understand|could you (clarify|elaborate)|can you (clarify|elaborate)/i;
 
 const SPOKEN = 'Cevabın sesli okunacak: kısa cümleler kur; madde işareti, başlık, emoji ve markdown kullanma.';
 
@@ -180,6 +182,7 @@ export function createAgent({ ui, voice }) {
     history: [],
     pending: null, // { type: 'reply' | 'evidenceReply' }
     draft: null,
+    take: '', // son değerlendirme ("kim haklı", kanıt özeti, takip bildirimi): taslak buna dayanır
     sources: [],
     watching: false,
     watchBase: null,
@@ -262,7 +265,7 @@ export function createAgent({ ui, voice }) {
       const scr = await capture(conn);
       ui.status('thinking', 'Düşünüyorum…');
       const out = ui.answer();
-      const system = `${PERSONA}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki tartışmaya göre cevapla. ${SPOKEN} En fazla 3 cümle. Önce kimin haklı olduğunu net söyle (ör. "Evet, sen haklısın." / "Bu konuda karşı taraf daha haklı." / "İkiniz de kısmen haklısınız."), sonra en önemli gerekçeyi ya da karşı tarafın mantık hatasını söyle. Kullanıcı haklı ya da kısmen haklıysa son cümle tam olarak şu olsun: "Senin yerine cevap yazmamı ister misin?"`;
+      const system = `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki tartışmaya göre cevapla. ${SPOKEN}\n${promptOf(s.settings, 'analyze')}`;
       const text = await chatSmart(conn, {
         system,
         messages: [...s.history, { role: 'user', content: `${screenBlock(scr)}\n\nKULLANICININ SORUSU: ${question}` }],
@@ -278,6 +281,7 @@ export function createAgent({ ui, voice }) {
       const spoken = offer && !OFFER_RE.test(firstSentences(short, 3)) ? `${firstSentences(short, 3)} Senin yerine cevap yazmamı ister misin?` : firstSentences(short, 4);
       out.done(spoken);
       remember(question, spoken);
+      s.take = spoken;
       if (offer) setPending('reply', 'Senin yerine cevap yazmamı ister misin?');
       await speak(spoken);
       if (offer) listenYesNo();
@@ -290,7 +294,7 @@ export function createAgent({ ui, voice }) {
       ui.status('thinking', 'Düşünüyorum…');
       const out = ui.answer();
       const text = await chatSmart(conn, {
-        system: `${PERSONA}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki içerik bağlamında cevapla. ${SPOKEN} En fazla 4 cümle.`,
+        system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcının sorusunu ekrandaki içerik bağlamında cevapla. ${SPOKEN} En fazla 4 cümle.`,
         messages: [...s.history, { role: 'user', content: `${screenBlock(scr)}\n\nKULLANICININ SORUSU: ${question}` }],
         image: scr.image,
         maxTokens: 400,
@@ -301,6 +305,7 @@ export function createAgent({ ui, voice }) {
       out.done(text);
       remember(question, text);
       const offer = OFFER_RE.test(text);
+      if (offer) s.take = text;
       if (offer) setPending('reply');
       await speak(text);
       if (offer) listenYesNo();
@@ -317,33 +322,36 @@ export function createAgent({ ui, voice }) {
       const evidence = useSources
         ? `- Aşağıdaki doğrulanmış kaynaklardan en uygun olanına dayan; karakter sınırı yeterliyse en fazla BİR bağlantıyı aynen yaz (başka bağlantı uydurma):\n${s.sources.slice(0, 4).map((x) => `  ${x.url} — ${x.title}`).join('\n')}`
         : '- Bağlantı yazma.';
-      const system = `${PERSONA}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcı ADINA, tartışmadaki son mesaja gönderilecek cevabı yaz.
+      const system = `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Kullanıcı ADINA, tartışmadaki son mesaja gönderilecek cevabı yaz.
 Platform: ${p.name}. Karakter sınırı: ${p.limit} (boşluklar dahil) — bunu ASLA aşma. Hedef uzunluk: yaklaşık ${p.target} karakter.
 Kurallar:
-- Tartışmanın dilinde yaz (ekran Türkçeyse Türkçe, İngilizceyse İngilizce).
-- Kullanıcının ağzından, birinci tekil şahısla yaz. Üslup: ${TONES[st.tone] || TONES.calm}.
-- Somut argüman kullan; karşı tarafın çelişkisini ya da mantık hatasını göster. Karşı taraf hakaret ettiyse buna kapılma, sakin kalıp konuya dön.
-- Hakaret, küfür, tehdit, alay ve nefret söylemi YOK. Uydurma istatistik ya da kaynak YOK.
+- Üslup: ${TONES[st.tone] || TONES.calm}.
+${promptOf(s.settings, 'reply')}
 ${evidence}
-${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soruyla bitir.' : ''}
+${st.endWithQuestion ? '- Karşı tarafın iddiasının zayıf noktasını hedef alan, cevaplaması zor tek bir soruyla bitir (açıklama ya da detay isteyen soru sorma).' : ''}
 - Yalnızca gönderilecek mesajın metnini yaz: tırnak, açıklama, başlık, imza ya da hashtag ekleme.`;
       const parts = [screenBlock(scr)];
+      // "Kim haklı?" değerlendirmesi varsa taslak onunla tutarlı olsun (karşı tarafın iddiası, mantık hatası).
+      if (s.take) parts.push(`DEBATER'IN DEĞERLENDİRMESİ (buna dayan):\n${s.take}`);
       if (revise && s.draft) parts.push(`ÖNCEKİ TASLAK:\n${s.draft}`);
       if (instruction) parts.push(`KULLANICININ İSTEĞİ: ${instruction}`);
       const card = ui.draftStream(p);
-      let text = dedupe(
-        cleanDraft(
-          await chatSmart(conn, {
-            system,
-            messages: [{ role: 'user', content: parts.join('\n\n') }],
-            image: revise ? null : scr.image,
-            maxTokens: Math.min(900, Math.ceil(p.target / 2.6) + 60),
-            temperature: 0.6,
-            onText: card.append,
-            signal,
-          }),
-        ),
-      );
+      const write = (content, temperature) =>
+        chatSmart(conn, {
+          system,
+          messages: [{ role: 'user', content }],
+          image: revise ? null : scr.image,
+          maxTokens: Math.min(900, Math.ceil(p.target / 2.6) + 60),
+          temperature,
+          onText: card.append,
+          signal,
+        }).then((t) => dedupe(cleanDraft(t)));
+      let text = await write(parts.join('\n\n'), 0.6);
+      if (DEFLECT_RE.test(text)) {
+        card.reset();
+        const again = await write(`${parts.join('\n\n')}\n\nUYARI: Önceki denemen karşı tarafa anlamadığını söyleyen ya da açıklama isteyen bir mesajdı; bu YASAK. Karşı tarafın son mesajının en olası anlamını kabul et ve doğrudan karşı argümanla cevap ver.\nÖNCEKİ (KULLANMA): ${text}`, 0.8);
+        if (again) text = again;
+      }
       // Sınırı çok geniş platformlarda (WhatsApp, Telegram) bile cevap doğal uzunlukta kalsın.
       const soft = Math.min(p.limit, Math.round(p.target * 1.6));
       if (countChars(text, p.id) > soft && soft < p.limit) text = hardLimit(text, soft, p.id);
@@ -379,7 +387,7 @@ ${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soru
       const scr = await capture(conn);
       ui.status('searching', 'Konuyu çıkarıyorum…');
       const qText = await chatSmart(conn, {
-        system: `${PERSONA}\n\n${screenHelp(s.settings)}\n\nGÖREV: Tartışmadaki ana iddiayı kanıtlarla değerlendirmek için web araması yapılacak. SADECE JSON döndür: {"claim": "kullanıcının savunduğu görüş, tek cümle", "tr": "Türkçe arama sorgusu (2-6 kelime)", "en": "English search query (2-6 words)"}`,
+        system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Tartışmadaki ana iddiayı kanıtlarla değerlendirmek için web araması yapılacak. SADECE JSON döndür: {"claim": "kullanıcının savunduğu görüş, tek cümle", "tr": "Türkçe arama sorgusu (2-6 kelime)", "en": "English search query (2-6 words)"}`,
         messages: [{ role: 'user', content: `${screenBlock(scr)}\n\nKULLANICININ İSTEĞİ: ${question}` }],
         maxTokens: 160,
         temperature: 0.2,
@@ -402,7 +410,7 @@ ${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soru
       const out = ui.answer();
       const block = sources.map((x) => `[${x.n}] ${x.title} — ${x.host}\n${x.snippet || ''}`).join('\n\n');
       const text = await chatSmart(conn, {
-        system: `${PERSONA}\n\nGÖREV: Aşağıdaki kaynaklara dayanarak iddiayı destekleyen ya da çürüten kanıtları özetle. En fazla 4 kısa cümle. Her bilgiden sonra kaynağını [1], [2] biçiminde göster. Kaynaklarda olmayan bilgiyi ekleme; kaynaklar yetersizse bunu açıkça söyle. Bağlantı (URL) yazma.`,
+        system: `${persona(s.settings)}\n\nGÖREV: Aşağıdaki kaynaklara dayanarak iddiayı destekleyen ya da çürüten kanıtları özetle. En fazla 4 kısa cümle. Her bilgiden sonra kaynağını [1], [2] biçiminde göster. Kaynaklarda olmayan bilgiyi ekleme; kaynaklar yetersizse bunu açıkça söyle. Bağlantı (URL) yazma.`,
         messages: [{ role: 'user', content: `İDDİA: ${q.claim || question}\n\nKAYNAKLAR:\n${block}` }],
         maxTokens: 420,
         temperature: 0.2,
@@ -415,6 +423,7 @@ ${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soru
       s.sources = shown;
       out.done(text, shown);
       remember(question, text);
+      s.take = text;
       setPending('evidenceReply', 'Bu kaynaklarla senin yerine cevap yazmamı ister misin?');
       await speak(text);
       listenYesNo();
@@ -478,7 +487,7 @@ ${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soru
     await job(async (conn, signal) => {
       ui.status('thinking', 'Yeni mesajı okuyorum…');
       const raw = await chatSmart(conn, {
-        system: `${PERSONA}\n\n${screenHelp(s.settings)}\n\nGÖREV: Takip ettiğin tartışmada ekranda yeni satırlar belirdi. Kullanıcıya haber vermeye değer mi karar ver ve SADECE JSON döndür: {"notify": true|false, "say": "..."}
+        system: `${persona(s.settings)}\n\n${screenHelp(s.settings)}\n\nGÖREV: Takip ettiğin tartışmada ekranda yeni satırlar belirdi. Kullanıcıya haber vermeye değer mi karar ver ve SADECE JSON döndür: {"notify": true|false, "say": "..."}
 - notify=false: yeni satırlar kullanıcının kendi mesajıysa, tartışmayla ilgisizse (reklam, bildirim, menü) ya da önemli değilse.
 - notify=true: karşı taraf yeni bir şey yazdıysa. "say": sesli okunacak en fazla 2 kısa cümle; karşı tarafın ne yaptığını özetle (ör. "Karşı taraf görüşünü destekleyecek bilgi bulamayınca sana hakaret etti." ya da "Karşı taraf yeni bir iddia ortaya attı: …") ve "Senin yerine cevap vermemi ister misin?" diye bitir.`,
         messages: [{ role: 'user', content: `EKRANA YENİ DÜŞEN SATIRLAR (değerlendireceğin bunlar):\n${fromOthers.join('\n')}\n\nBAĞLAM — ${screenBlock(scr)}` }],
@@ -496,6 +505,7 @@ ${st.endWithQuestion ? '- Karşı tarafı düşünmeye davet eden kısa bir soru
       ui.show();
       ui.answer().done(say);
       remember('(takip) yeni mesaj', say);
+      s.take = say;
       setPending('reply', 'Senin yerine cevap vermemi ister misin?');
       await speak(say);
       listenYesNo();

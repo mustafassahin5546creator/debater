@@ -2,19 +2,25 @@ package ai.qai.debater
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.webkit.WebView
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import org.json.JSONObject
 import java.lang.ref.WeakReference
 
 /** Ana pencere: karşılama, yasal onaylar, yapay zekâ ayarları, model kütüphanesi (ortak HTML arayüz). */
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
+    private lateinit var root: FrameLayout
 
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         DebaterApp.applySettings(this)
@@ -24,7 +30,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         current = WeakReference(this)
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.WHITE) }
+        root = FrameLayout(this).apply { setBackgroundColor(if (systemDark(this@MainActivity)) Color.BLACK else Color.WHITE) }
         web = WebView(this)
         WebHost.setup(web, Bridge(this, web))
         Hub.register(web)
@@ -43,6 +49,28 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_PAGE)?.takeIf { it.isNotEmpty() }?.let { Hub.send(web, "main:navigate", org.json.JSONObject.quote(it)) }
+    }
+
+    /** Telefonun karanlık modu değişince ("Sistem" görünümü için) sayfaya haber verilir; etkinlik yeniden başlamaz. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        Hub.emit("app:systemTheme", JSONObject().put("dark", systemDark(this)))
+    }
+
+    /** Sayfanın seçili teması: kenarlardaki boşluklar ve durum/gezinme çubuğu simgeleri sayfayla aynı renge geçer. */
+    @Suppress("DEPRECATION")
+    private fun applyTheme(dark: Boolean) {
+        val color = if (dark) Color.BLACK else Color.WHITE
+        root.setBackgroundColor(color)
+        window.setBackgroundDrawable(ColorDrawable(color))
+        if (Build.VERSION.SDK_INT < 35) {
+            window.statusBarColor = color
+            window.navigationBarColor = color
+        }
+        WindowCompat.getInsetsController(window, root).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
     }
 
     override fun onResume() {
@@ -78,6 +106,13 @@ class MainActivity : ComponentActivity() {
 
         fun close() {
             current?.get()?.let { a -> a.runOnUiThread { a.finishAndRemoveTask() } }
+        }
+
+        fun systemDark(context: Context) =
+            context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+        fun pageTheme(dark: Boolean) {
+            current?.get()?.let { a -> a.runOnUiThread { a.applyTheme(dark) } }
         }
 
         fun requestPermission(name: String) {

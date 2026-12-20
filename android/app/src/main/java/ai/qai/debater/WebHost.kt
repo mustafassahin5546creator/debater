@@ -2,7 +2,9 @@ package ai.qai.debater
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.os.Build
 import android.webkit.ConsoleMessage
+import android.webkit.WebSettings
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -34,7 +36,12 @@ object WebHost {
             allowFileAccess = false
             allowContentAccess = false
             textZoom = 100
+            // Sistem karanlık modu sayfayı kendi başına karartmasın (siyah logo siyah zeminde kayboluyordu);
+            // açık/koyu görünümü arayüzün kendi teması çiziyor.
+            if (Build.VERSION.SDK_INT >= 33) isAlgorithmicDarkeningAllowed = false
+            else if (Build.VERSION.SDK_INT >= 29) @Suppress("DEPRECATION") run { forceDark = WebSettings.FORCE_DARK_OFF }
         }
+        if (Build.VERSION.SDK_INT >= 29) view.isForceDarkAllowed = false
         view.addJavascriptInterface(bridge, "DebaterAndroid")
         view.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(v: WebView, req: WebResourceRequest): WebResourceResponse? {

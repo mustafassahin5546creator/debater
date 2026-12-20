@@ -99,6 +99,12 @@ textarea.input { height: auto; min-height: 80px; padding: 10px 12px; resize: ver
 .switch input:checked + i { background: var(--ink); border-color: var(--ink); }
 .switch input:checked + i::after { transform: translateX(18px); }
 .switch input:focus-visible + i { box-shadow: var(--focus); }
+/* Siyah temada kapalı düğmenin topu koyu zeminde kaybolmasın. */
+:root[data-theme='dark'] .switch i::after { background: #8d8d8d; }
+:root[data-theme='dark'] .switch input:checked + i::after { background: #000; }
+
+/* Tema'ya göre değişen görseller (beyaz zeminde siyah, siyah zeminde beyaz logo). */
+:root[data-theme='dark'] .only-light, :root:not([data-theme='dark']) .only-dark { display: none !important; }
 
 .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--ink); margin: 2px 0 0; flex: none; }
